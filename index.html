@@ -151,7 +151,7 @@ main{padding:26px 0 140px}
 .act:hover{background:var(--bg)}
 .difft{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;margin-right:10px;cursor:pointer}
 .difft .tg{width:40px;height:24px}.difft .tg::after{width:20px;height:20px}.difft .tg.on::after{transform:translateX(16px)}
-.pbody{padding:28px 32px 60px}
+.pbody{padding:24px 32px 60px}
 .ptitle{margin-bottom:28px}
 .ptitle h1{font-size:30px;font-weight:700;letter-spacing:-.02em}
 .ptitle p{color:var(--g);margin-top:4px;font-size:16px}
@@ -229,6 +229,38 @@ main{padding:26px 0 140px}
 .sgrid button:hover,.sgrid a:hover{background:var(--bg);border-color:#222}
 .toast{position:fixed;left:24px;bottom:24px;z-index:90;background:#fff;color:var(--ink);border-radius:12px;padding:14px 18px;box-shadow:0 6px 24px rgba(0,0,0,.18);display:flex;gap:10px;align-items:center;font-weight:500;transform:translateY(20px);opacity:0;transition:.25s;pointer-events:none;max-width:calc(100vw - 48px)}
 .toast.show{transform:none;opacity:1}
+/* filter dialog (airbnb-style) */
+#dlgF .fs{padding:28px 0}
+#dlgF .fs h3{font-size:20px;margin-bottom:4px}
+#dlgF .fs>p{font-size:14.5px;margin-bottom:18px}
+#dlgF .fs>h3+.chips,#dlgF .fs>h3+.tiles{margin-top:18px}
+.segc{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;background:#fff}
+.segc button{height:52px;border-radius:9px;font-weight:600;font-size:15px;color:var(--ink);transition:background .15s}
+.segc button:hover{background:var(--bg)}
+.segc button.on{background:#222;color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{height:112px;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:16px;text-align:left;transition:border-color .15s,background .15s,box-shadow .15s}
+.tile:hover{border-color:#222}
+.tile.on{border-color:#222;box-shadow:inset 0 0 0 1px #222;background:#F7F7F7}
+.tile b{font-weight:600;font-size:16px}
+.more2{display:inline-block;margin-top:18px;font-size:15px}
+#dlgF .chip{height:44px;padding:0 18px;gap:10px}
+#dlgF .chip.on{background:#F7F7F7;color:var(--ink);border-color:#222;box-shadow:inset 0 0 0 1px #222}
+.hist{height:64px;gap:2px;padding:0 14px}
+.hist i{background:var(--red);opacity:.9}
+.hist i.off{background:#DDDDDD;opacity:1}
+.rngv{align-items:center}
+.rngv div{border-radius:999px;padding:8px 20px;text-align:center}
+.rngv .dash{flex:none;width:14px;height:1px;background:#B0B0B0}
+.accs2{padding-top:8px!important}
+.accd{border-bottom:1px solid var(--line2)}
+.accd:last-child{border-bottom:0}
+.acch{width:100%;display:flex;align-items:center;justify-content:space-between;padding:22px 0;text-align:left}
+.acch b{font-size:20px;font-weight:600;display:block}
+.acch small{display:block;color:var(--g);font-size:14px;margin-top:2px}
+.acch svg{transition:transform .2s}
+.accd.open .acch svg{transform:rotate(180deg)}
+.accb{padding:0 0 22px}
 /* ---------- program page ---------- */
 .hd .wrap{max-width:1280px}
 .nav{display:flex;gap:6px;font-weight:600}
@@ -317,6 +349,7 @@ main{padding:26px 0 140px}
   .cbar .wrap{height:76px;gap:12px}.ct1 span{display:none}.cbar .btn{min-width:0;padding:0 20px}.av{width:38px;height:38px}
   .ov{padding:0;align-items:flex-end}.dlg{border-radius:12px 12px 0 0;max-height:94vh;width:100%}
   .cks,.gl{grid-template-columns:1fr}
+  .tiles{grid-template-columns:repeat(2,1fr)}.tile{height:96px}.segc button{font-size:14px;height:48px}
   .ptop .wrap{padding:0 16px;height:64px}.ptop h2{display:none}.act span{display:none}.act{text-decoration:none}
   .pbody{padding:24px 16px 120px}.ptitle h1{font-size:24px}
   .cmpx{overflow-x:auto;margin:0 -16px;padding:0 16px}
@@ -490,6 +523,9 @@ const ICD={
  trend:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
  doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
  play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+ chev:'<path d="m6 9 6 6 6-6"/>',
+ seal2:'<circle cx="12" cy="10" r="6"/><path d="m9.5 10 1.7 1.7 3.3-3.4M8.5 15l-1.5 6 5-2.5 5 2.5-1.5-6"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.7 5.7 3.7 9s-1.2 6.3-3.7 9c-2.5-2.7-3.7-5.7-3.7-9S9.5 5.7 12 3z"/>',
  chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'
 };
 const ic=(n,s=16,sw=1.8)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICD[n]}</svg>`;
@@ -529,12 +565,13 @@ const CO=["TCS","Deloitte","HDFC Bank","Amazon","Infosys","KPMG","ICICI Bank","A
 const OUT={MBA:"Leadership, financial analysis, strategy, marketing and global business",MCA:"Full-stack development, cloud, data structures and AI/ML foundations",BBA:"Management, communication, analytics basics and entrepreneurship",BCA:"Programming, databases, web development and networking","M.Sc":"Statistics, machine learning and research methods","B.Com":"Accounting, taxation, business law and finance","M.Com":"Advanced accounting, corporate finance and research",MA:"Subject depth, research and critical analysis",BA:"Humanities, communication and critical thinking"};
 
 const S={sel:(JSON.parse(localStorage.ydc4_sel||"[]")).filter(id=>BY[id]),auth:localStorage.ydc4_auth==="1",
-  f:{deg:[],fee:MAXFEE,dur:"",u:[],acc:[],own:[],nirf:false},q:"",shown:24,diff:false,step:"phone",phone:"",form:{}};
+  f:{lvl:"",deg:[],fee:MAXFEE,dur:"",u:[],acc:[],own:[],nirf:false},fx:{},q:"",shown:24,diff:false,step:"phone",phone:"",form:{}};
 const save=()=>{localStorage.ydc4_sel=JSON.stringify(S.sel)};
 
 /* ---------- filtering ---------- */
 function match(p,skip){
   const f=S.f;
+  if(skip!=="lvl"&&f.lvl&&p.lvl!==f.lvl)return false;
   if(skip!=="deg"&&f.deg.length&&!f.deg.includes(p.deg))return false;
   if(skip!=="fee"&&p.fee>f.fee)return false;
   if(skip!=="dur"&&f.dur&&String(p.yrs)!==f.dur)return false;
@@ -544,7 +581,7 @@ function match(p,skip){
   if(skip!=="nirf"&&f.nirf&&!U[p.u].nirf)return false;
   if(S.q){const hay=(p.name+" "+U[p.u].n+" "+U[p.u].s+" "+p.deg+" "+U[p.u].city).toLowerCase();if(!S.q.toLowerCase().split(/\s+/).every(w=>hay.includes(w)))return false}
   return true}
-const nFilters=()=>{const f=S.f;return (f.deg.length>1?f.deg.length:0)+(f.fee<MAXFEE?1:0)+(f.dur?1:0)+f.u.length+f.acc.length+f.own.length+(f.nirf?1:0)};
+const nFilters=()=>{const f=S.f;return (f.lvl?1:0)+f.deg.length+(f.fee<MAXFEE?1:0)+(f.dur?1:0)+f.u.length+f.acc.length+f.own.length+(f.nirf?1:0)};
 const list=()=>P.filter(p=>match(p)).sort((a,b)=>a.rec-b.rec);
 
 /* ---------- home ---------- */
@@ -581,34 +618,44 @@ function tog(id){const i=S.sel.indexOf(id);
     const p=BY[id],o=S.sel.map(x=>BY[x]).find(x=>x.lvl!==p.lvl);S.sel.push(id);
     if(o)toast(ic("info",18)+"You're mixing undergraduate and postgraduate programs")}
   save();renderHome();renderSim();if(S.view==="cmp")renderCmp(true)}
-function clearAll(){S.f={deg:[],fee:MAXFEE,dur:"",u:[],acc:[],own:[],nirf:false};S.q="";$("#q").value="";S.shown=24;renderHome()}
+function clearAll(){S.f={lvl:"",deg:[],fee:MAXFEE,dur:"",u:[],acc:[],own:[],nirf:false};S.q="";$("#q").value="";S.shown=24;renderHome()}
 
 /* ---------- filters dialog ---------- */
 function openFilters(sec){openOv("ovF");renderFilters();if(sec){const el=$("#fs-"+sec);if(el)el.scrollIntoView({block:"start"})}}
 function renderFilters(){
-  const f=S.f,cnt=P.filter(p=>match(p)).length,keep=$("#dlgF .db")?$("#dlgF .db").scrollTop:0;
-  const degs=CATS.slice(1).map(c=>c[0]);
-  const bins=12,w=(MAXFEE-MINFEE)/bins,hs=Array(bins).fill(0);P.filter(p=>match(p,"fee")).forEach(p=>hs[Math.min(bins-1,Math.floor((p.fee-MINFEE)/w))]++);const hm=Math.max(...hs,1);
-  const ck=(k,v,l,n)=>`<label class="ck"><input type="checkbox" ${f[k].includes(v)?"checked":""} onchange="fT('${k}','${v}')"><span class="b">${ic("check",14,3)}</span>${l}<small>${n}</small></label>`;
+  const f=S.f,X=S.fx,cnt=P.filter(p=>match(p)).length,keep=$("#dlgF .db")?$("#dlgF .db").scrollTop:0;
+  const bins=24,w=(MAXFEE-MINFEE)/bins,hs=Array(bins).fill(0);P.filter(p=>match(p,"fee")).forEach(p=>hs[Math.min(bins-1,Math.floor((p.fee-MINFEE)/w))]++);const hm=Math.max(...hs,1);
+  const DEG=[["MBA","cap"],["MCA","code"],["BBA","growth"],["BCA","term"],["B.Com","ledger"],["M.Com","brief"],["M.Sc","flask"],["MA","pen"],["BA","book"]];
+  const degAll=DEG.filter(([d])=>!f.lvl||LVL[d]===f.lvl),degShown=X.deg?degAll:degAll.slice(0,4);
+  const chip=(on,l,fn,i)=>`<button class="chip ${on?"on":""}" onclick="${fn}">${i?ic(i,18,1.7):""}${l}</button>`;
+  const ck=(k,v,l)=>`<label class="ck"><input type="checkbox" ${f[k].includes(v)?"checked":""} onchange="fT('${k}','${v}')"><span class="b">${ic("check",14,3)}</span>${l}</label>`;
+  const acc=(k,title,sub,body)=>`<div class="accd ${X[k]?"open":""}"><button class="acch" onclick="S.fx.${k}=!S.fx.${k};renderFilters()" aria-expanded="${!!X[k]}"><span><b>${title}</b>${sub?`<small>${sub}</small>`:""}</span>${ic("chev",20,2)}</button>${X[k]?`<div class="accb">${body}</div>`:""}</div>`;
+  const uKeys=Object.keys(U),uShown=X.uall?uKeys:uKeys.slice(0,6);
   $("#dlgF").innerHTML=`<div class="dh"><button class="ib" aria-label="Close" onclick="closeOv('ovF')">${ic("x",16,2.2)}</button><h2>Filters</h2><span></span></div>
    <div class="db">
-    <div class="fs" id="fs-deg"><h3>Degree</h3><p>Pick one or more</p><div class="chips">${degs.map(d=>{const n=P.filter(p=>match(p,"deg")&&p.deg===d).length;return `<button class="chip ${f.deg.includes(d)?"on":""}" onclick="fT('deg','${d}')">${d} <small>${n}</small></button>`}).join("")}</div></div>
+    <div class="fs"><h3>Level</h3><p>Search undergraduate programs, postgraduate programs or both.</p>
+      <div class="segc">${[["","Any level"],["PG","Postgraduate"],["UG","Undergraduate"]].map(([v,l])=>`<button class="${f.lvl===v?"on":""}" onclick="S.f.lvl='${v}';S.f.deg=S.f.deg.filter(d=>!'${v}'||LVL[d]==='${v}');renderFilters()">${l}</button>`).join("")}</div></div>
     <div class="fs" id="fs-fee"><h3>Budget</h3><p>Total program fee</p>
-      <div class="hist">${hs.map((h,i)=>`<i class="${MINFEE+i*w>f.fee?"off":""}" style="height:${Math.max(3,h/hm*100)}%"></i>`).join("")}</div>
+      <div class="hist">${hs.map((h,i)=>`<i class="${MINFEE+i*w>f.fee?"off":""}" style="height:${h?Math.max(6,h/hm*100):0}%"></i>`).join("")}</div>
       <div class="rng"><input type="range" min="${MINFEE+10000}" max="${MAXFEE}" step="5000" value="${f.fee}" aria-label="Maximum fee" oninput="S.f.fee=+this.value;liveFee()" onchange="renderFilters()"></div>
-      <div class="rngv"><div><small>Minimum</small>${inr(MINFEE)}</div><div><small>Maximum</small><span id="fmax">${f.fee<MAXFEE?inr(f.fee):inr(MAXFEE)+"+"}</span></div></div></div>
-    <div class="fs" id="fs-dur"><h3>Duration</h3><div class="chips">${[["","Any"],["1","1 year"],["2","2 years"],["3","3 years"]].map(([v,l])=>`<button class="chip ${f.dur===v?"on":""}" onclick="S.f.dur='${v}';renderFilters()">${l}</button>`).join("")}</div></div>
-    <div class="fs" id="fs-u"><h3>University</h3><p>&nbsp;</p><div class="cks">${Object.keys(U).map(u=>ck("u",u,SHORT[u],P.filter(p=>match(p,"u")&&p.u===u).length)).join("")}</div></div>
-    <div class="fs"><h3>Recognition</h3><p>&nbsp;</p><div class="cks">${[["NAAC A++","NAAC A++"],["NAAC A+","NAAC A+"],["UGC","UGC approved"],["AICTE","AICTE approved"],["WES","WES recognised"]].map(([v,l])=>ck("acc",v,l,P.filter(p=>match(p,"acc")&&(v==="UGC"?ugc(p.u):U[p.u].b.includes(v))).length)).join("")}</div>
-      <div style="height:22px"></div>
-      <label class="sw" onclick="S.f.nirf=!S.f.nirf;renderFilters()"><div><b>NIRF ranked only</b><span>Universities in India's national ranking</span></div><span class="tg ${f.nirf?"on":""}"></span></label></div>
-    <div class="fs"><h3>Ownership</h3><div class="chips">${["Private","Deemed","Government"].map(o=>`<button class="chip ${f.own.includes(o)?"on":""}" onclick="fT('own','${o}')">${o}</button>`).join("")}</div></div>
+      <div class="rngv"><div><small>Minimum</small>${inr(MINFEE)}</div><span class="dash"></span><div><small>Maximum</small><span id="fmax">${f.fee<MAXFEE?inr(f.fee):inr(MAXFEE)+"+"}</span></div></div></div>
+    <div class="fs"><h3>Degree</h3>
+      <div class="tiles">${degShown.map(([d,i])=>`<button class="tile ${f.deg.includes(d)?"on":""}" onclick="fT('deg','${d}')">${ic(i,30,1.5)}<b>${d}</b></button>`).join("")}</div>
+      ${X.deg||degAll.length<=4?"":`<button class="u more2" onclick="S.fx.deg=1;renderFilters()">Show more</button>`}</div>
+    <div class="fs"><h3>Duration</h3><div class="chips">${[["","Any"],["1","1 year"],["2","2 years"],["3","3 years"]].map(([v,l])=>chip(f.dur===v,l,`S.f.dur='${v}';renderFilters()`)).join("")}</div></div>
+    <div class="fs"><h3>Recognition</h3><div class="chips">
+      ${[["NAAC A++","NAAC A++","shield"],["UGC","UGC approved","cap"],["AICTE","AICTE approved","seal2"],["WES","WES recognised","globe"]].map(([v,l,i])=>chip(f.acc.includes(v),l,`fT('acc','${v}')`,i)).join("")}
+      ${chip(f.nirf,"NIRF ranked","S.f.nirf=!S.f.nirf;renderFilters()","award")}</div></div>
+    <div class="fs accs2">
+      ${acc("u","University",f.u.length?f.u.length+" selected":"",`<div class="cks">${uShown.map(u=>ck("u",u,SHORT[u])).join("")}</div>${X.uall?"":`<button class="u more2" onclick="S.fx.uall=1;renderFilters()">Show all ${uKeys.length} universities</button>`}`)}
+      ${acc("own","Ownership",f.own.length?f.own.join(", "):"",`<div class="cks">${["Private","Deemed","Government"].map(o=>ck("own",o,o==="Deemed"?"Deemed-to-be university":o+" university")).join("")}</div>`)}
+    </div>
    </div>
    <div class="df"><button class="u" onclick="clearAll();renderFilters()">Clear all</button><button class="btn btn-d" ${cnt?"":"disabled"} onclick="closeOv('ovF')">${cnt?`Show ${cnt} program${cnt>1?"s":""}`:"No matches"}</button></div>`;
   $("#dlgF .db").scrollTop=keep;renderHome();
 }
 function fT(k,v){const a=S.f[k];S.f[k]=a.includes(v)?a.filter(x=>x!==v):[...a,v];S.shown=24;renderFilters()}
-function liveFee(){const f=S.f.fee;$("#fmax").textContent=f<MAXFEE?inr(f):inr(MAXFEE)+"+";const w=(MAXFEE-MINFEE)/12;document.querySelectorAll(".hist i").forEach((b,i)=>b.classList.toggle("off",MINFEE+i*w>f))}
+function liveFee(){const f=S.f.fee;$("#fmax").textContent=f<MAXFEE?inr(f):inr(MAXFEE)+"+";const w=(MAXFEE-MINFEE)/24;document.querySelectorAll(".hist i").forEach((b,i)=>b.classList.toggle("off",MINFEE+i*w>f))}
 
 /* ---------- overlays ---------- */
 function openOv(id){$("#"+id).classList.add("open");document.body.style.overflow="hidden"}
@@ -679,7 +726,6 @@ function renderCmp(keep){
        <button class="act" onclick="openShare()">${ic("share",16,2)}<span>Share</span></button><button class="act" onclick="doPrint()">${ic("dl",16,2)}<span>Save PDF</span></button><button class="ib x2" style="width:40px;height:40px" aria-label="Close" onclick="closeModal()">${ic("x",16,2.2)}</button></div></div></div>
    <div class="pbody">
      <div class="sn" id="sn"><div class="cg" style="--c:${c}"><div class="hl"></div>${ps.map(p=>`<div class="nm"><span class="av" style="--tint:${tint(p.u)}">${illus(p)}</span><div><b>${SHORT[p.u]}</b><span>${inr(p.fee)}</span></div></div>`).join("")}${n<4?"<div></div>":""}</div></div>
-     <div class="ptitle"><h1>${degs.length===1?degs[0]+" programs":"Your programs"}, side by side</h1><p>${n} programs from ${new Set(ps.map(p=>p.u)).size} universities</p></div>
      <div class="cmpx">
      <div class="cg" id="hdr" style="--c:${c}"><div class="hl"></div>${ps.map(p=>`<div class="colh"><div class="ph" style="--tint:${tint(p.u)}">${illus(p)}<button class="rm" aria-label="Remove ${p.name}" onclick="tog('${p.id}')">${ic("x",14,2.4)}</button></div>
         <b>${SHORT[p.u]}</b><span class="gr">${p.name}</span><span style="margin-top:4px"><b style="font-size:15.5px">${inr(p.fee)}</b> total</span></div>`).join("")}
