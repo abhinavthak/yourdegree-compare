@@ -272,6 +272,78 @@ select.fld.has{color:var(--ink)}
 .pdfa .btn{flex:1;height:56px;font-size:18px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;z-index:80;background:#101828;color:#fff;padding:12px 18px;border-radius:10px;font-size:14.5px;transition:.25s;pointer-events:none;display:flex;gap:8px;align-items:center;max-width:calc(100vw - 32px)}
 .toast.show{transform:translate(-50%,0);opacity:1}
+/* ---------- v5 polish ---------- */
+.pc{transition:border .15s,background .15s,box-shadow .2s,opacity .15s,transform .2s}
+.pc:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(16,24,40,.08)}
+.pc.on{box-shadow:0 8px 22px rgba(235,42,58,.14)}
+.pc.on .cb::after{display:none}
+.pc.on .cb{color:#fff;font-weight:700;font-size:13px}
+.pc.pop{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{40%{transform:scale(1.035)}}
+.pc .acc-bar{position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--uc);opacity:.85}
+.quick{display:flex;gap:8px;padding:0 26px 12px;overflow-x:auto;scrollbar-width:none;flex:none}
+.quick::-webkit-scrollbar{display:none}
+.qc{height:34px;padding:0 14px;border-radius:999px;border:1px solid #D0D5DD;font-size:14px;font-weight:500;white-space:nowrap;display:flex;align-items:center;gap:6px;transition:.15s;background:#fff}
+.qc:hover{border-color:var(--red);color:var(--red)}
+.qc.on{background:var(--red);border-color:var(--red);color:#fff}
+.slot.f{gap:6px}
+.hint{font-size:13.5px;color:var(--mut);white-space:nowrap;margin-right:6px}
+.hint b{color:var(--ink)}
+.mf .btn:not([disabled]){box-shadow:0 8px 20px rgba(235,42,58,.3)}
+/* compare header columns */
+.th>div.colh{box-shadow:inset 0 4px 0 var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,#fff),#F7F8FA 70%)}
+.colh .lm{width:46px;height:46px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(16,24,40,.1);margin-bottom:6px;position:relative}
+.colh .lm i{position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid #fff}
+.colh .pn2{font-size:13px;color:var(--mut);line-height:1.3;max-width:220px}
+.colh .fee{margin-top:6px;font-size:13px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.colh.win{background:linear-gradient(180deg,#FFF7E0,#FFFBF0 70%)}
+.crown{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#F59E0B,#FBBF24);color:#fff;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 10px rgba(245,158,11,.35);letter-spacing:.02em}
+.colh.win{padding-top:36px!important}
+/* glance */
+.glance{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:12px;padding:20px 24px 22px;background:linear-gradient(180deg,#fff,#FFF6F7)}
+.gc{border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;position:relative;overflow:hidden;min-width:0;transition:transform .2s,box-shadow .2s}
+.gc:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(16,24,40,.08)}
+.gc::before{content:"";position:absolute;right:-24px;top:-24px;width:80px;height:80px;border-radius:50%;background:var(--c);opacity:.1}
+.gc .gi{width:36px;height:36px;border-radius:11px;background:color-mix(in srgb,var(--c) 14%,#fff);display:grid;place-items:center;font-size:19px;margin-bottom:6px}
+.gc small{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--lab)}
+.gc b{font-size:15px;display:flex;align-items:flex-start;gap:6px;line-height:1.3}.gc b svg{margin-top:1px}
+.gc .gv{font-size:13.5px;color:var(--c);font-weight:600}
+.gc .gl{color:var(--mut);font-weight:500;font-size:14px}
+.gc.gbig{background:linear-gradient(135deg,#1A0507,#4A0A10 60%,#EB2A3A);border:0;color:#fff}
+.gc.gbig::before{background:#fff;opacity:.08;width:140px;height:140px;right:-40px;top:-40px}
+.gc.gbig small{color:#FCA5AE}.gc.gbig .gi{background:rgba(255,255,255,.14)}
+.gc.gbig b{font-size:17px}.gc.gbig .gv{color:#FDE68A}
+.gc.gbig .gl{color:#FECDD3}
+.wins{display:flex;gap:3px;margin-top:6px}.wins i{height:5px;flex:1;border-radius:3px;background:rgba(255,255,255,.2)}.wins i.on{background:#FBBF24}
+/* sections, bars, best */
+.tsec{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,#FDECEE,#FFF4F5 50%,#FDECEE)}
+.tsec .se{width:26px;height:26px;border-radius:8px;background:#fff;display:grid;place-items:center;font-size:14px;box-shadow:0 1px 3px rgba(235,42,58,.2)}
+.mbar{display:block;width:min(130px,80%);height:6px;border-radius:3px;background:#EEF0F3;margin-top:7px;overflow:hidden}
+.mbar b{display:block;height:100%;border-radius:3px;background:#C0C6D0;transform-origin:left;animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
+.td.best .mbar b{background:linear-gradient(90deg,#22C55E,#16A34A)}
+@keyframes grow{from{transform:scaleX(0)}}
+.td.best{background:linear-gradient(180deg,#F0FAF1,#E8F7EA);box-shadow:inset 3px 0 0 #4ADE80}
+.bv{background:#DCFCE7;color:#15803D;border-radius:999px;padding:2px 9px 2px 7px;margin-top:6px;font-size:11.5px}
+/* locked preview */
+.tr.blur>div:not(.tl){filter:blur(6px);user-select:none;pointer-events:none}
+.tr.blur{opacity:.8}
+.gatewrap{position:relative;margin-top:-330px;padding:150px 20px 40px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 190px);z-index:4}
+.gatewrap .gate{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(16,24,40,.14);padding:28px 28px 26px;max-width:600px}
+.lock{position:relative;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.unlockstrip{display:flex;gap:6px;justify-content:center;margin-bottom:12px}
+.unlockstrip span{font-size:12.5px;font-weight:600;color:#15803D;background:#DCFCE7;border-radius:999px;padding:3px 10px}
+/* reveal */
+.ct.reveal .tr:not(.th),.ct.reveal .tsec{animation:rowin .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rowin{from{opacity:0;transform:translateY(10px)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
+/* home cards */
+.dimg::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 2px,transparent 2px 16px)}
+.dimg::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;border:40px solid rgba(255,255,255,.06);right:-90px;bottom:-120px}
+.dimg .tag{position:absolute;left:14px;bottom:12px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
+.dc{transition:transform .25s,box-shadow .25s}.dc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(16,24,40,.12)}
+.addc{z-index:1}.addc.on{animation:pop .35s}
+.tray .slot.f{max-width:150px}
 /* ---------- mobile ---------- */
 @media (max-width:1080px){.hero .wrap{grid-template-columns:1fr}.apply{max-width:520px}.dark .wrap{grid-template-columns:1fr}}
 @media (max-width:860px){.nav,.hd .btn-red,.ph span{display:none}.burger{display:grid}.ph{width:44px;padding:0;justify-content:center}}
@@ -314,6 +386,12 @@ select.fld.has{color:var(--ink)}
   .tr .tl{grid-column:1/-1;background:#F2F4F7!important;min-height:0;padding:8px;font-size:12.5px;position:static}
   .th .tl{display:none}
   .tr>div{padding:12px 10px;font-size:14px;min-height:46px}
+  .glance{grid-template-columns:1fr 1fr;padding:14px;gap:10px;min-width:calc(var(--n,3) * 128px)}
+  .gc.gbig{grid-column:1/-1}.gc{padding:12px}.gc b{font-size:14px}
+  .th .rm{display:none}
+  .colh .lm{width:38px;height:38px}.colh .pn2{display:none}.crown{font-size:10px;padding:2px 7px}
+  .quick{padding:0 18px 10px}.hint{display:none}
+  .gatewrap{margin-top:-260px;padding:120px 12px 30px}.gatewrap .gate{padding:22px 16px}
   .tr.alt{background:#fff}
   .th>div{padding:10px 6px}.th b{font-size:14.5px}.th .vc{font-size:13px}
   .td .lst{font-size:12.5px}
@@ -576,11 +654,13 @@ function renderPick(keepScroll){
    <div class="main ${S.fopen?"fopen":""}">
      <div class="srch"><label class="sbox">${I.search}<input id="q" placeholder="Search by university, degree or specialization…" value="${S.q.replace(/"/g,"&quot;")}" oninput="S.q=this.value;renderPick(1)" autocomplete="off"></label>
        <button class="fbtn" onclick="S.fopen=true;renderPick()">${I.filt} Filters${ac?'<span class="dot"></span>':""}</button></div>
+     <div class="quick">${QUICK.map((q,i)=>`<button class="qc ${q.on()?"on":""}" onclick="quick(${i})">${q.l}</button>`).join("")}</div>
      <div class="rescount">${list.length} program${list.length===1?"":"s"}${ac?` · ${ac} filter${ac>1?"s":""} on <button onclick="clearF()">Clear</button>`:""}</div>
      <div class="grid" id="grid">${list.length?list.map(card).join(""):`<div class="empty"><div class="eill"><b></b><i></i></div><b>No matching programs</b><span>Try changing or clearing your filters to find available programs.</span>${ac||S.q?`<button class="btn btn-pink" style="margin-top:14px" onclick="clearF(1)">Clear filters</button>`:""}</div>`}</div>
    </div></div>
    <div class="mf">${S.fopen?`<button class="btn btn-red" style="width:100%" onclick="S.fopen=false;renderPick()">Apply Filters${list.length?` · ${list.length} programs`:""}</button>`:`
-     <div class="slots">${[0,1,2,3].map(i=>{const p=BY[S.sel[i]];return p?`<button class="slot f" title="${p.name} · ${U[p.u].n}" onclick="tog('${p.id}')"><span>${p.deg} · ${AB(p.u)}</span>${I.xs}</button>`:`<span class="slot e">${innerWidth<720?"+ Add":"Slot "+(i+1)}</span>`}).join("")}</div>
+     <div class="slots">${[0,1,2,3].map(i=>{const p=BY[S.sel[i]];return p?`<button class="slot f" title="${p.name} · ${U[p.u].n}" onclick="tog('${p.id}')">${mark(p.u,13)}<span>${p.deg} · ${AB(p.u)}</span>${I.xs}</button>`:`<span class="slot e">${innerWidth<720?"+ Add":"Slot "+(i+1)}</span>`}).join("")}</div>
+     <span class="hint">${S.sel.length<2?`Pick <b>${2-S.sel.length} more</b> to compare`:S.sel.length<4?`<b>Ready!</b> Add up to ${4-S.sel.length} more`:`<b>All 4 slots filled</b>`}</span>
      <button class="btn btn-red" ${S.sel.length<2?"disabled":""} onclick="goCmp()">${I.bars} Compare Programs</button>`}</div>`;
   if(keepScroll){const g2=$("#grid");if(g2)g2.scrollTop=keepScroll===1?0:st;const s2=$(".side");if(s2)s2.scrollTop=ss;const q=$("#q");if(q&&keepScroll===1){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
 }
@@ -595,20 +675,32 @@ function fgroup(F){
 function setF(k,v,on){const a=S.f[k];if(on){if(!a.includes(v))a.push(v)}else S.f[k]=a.filter(x=>x!==v);renderPick(2)}
 function clearF(q){FILTERS.forEach(F=>{if(F.range)S.f.fee=MAXFEE;else S.f[F.k]=[]});if(q)S.q="";renderPick()}
 function chipsFor(u,n=2){const b=U[u].b;const pick=[b.find(x=>/^NAAC/.test(x)),b.find(x=>/^UGC/.test(x)),b.find(x=>x==="AICTE"),b.find(x=>x==="WES")].filter(Boolean).slice(0,n);return pick.map(x=>`<span class="chip">${x}</span>`).join("")}
+const QUICK=[
+ {l:"🎓 MBA",on:()=>S.f.deg.length===1&&S.f.deg[0]==="MBA",go:()=>{S.f.deg=S.f.deg.length===1&&S.f.deg[0]==="MBA"?[]:["MBA"]}},
+ {l:"💻 MCA",on:()=>S.f.deg.length===1&&S.f.deg[0]==="MCA",go:()=>{S.f.deg=S.f.deg.length===1&&S.f.deg[0]==="MCA"?[]:["MCA"]}},
+ {l:"📈 BBA",on:()=>S.f.deg.length===1&&S.f.deg[0]==="BBA",go:()=>{S.f.deg=S.f.deg.length===1&&S.f.deg[0]==="BBA"?[]:["BBA"]}},
+ {l:"🧑‍💻 BCA",on:()=>S.f.deg.length===1&&S.f.deg[0]==="BCA",go:()=>{S.f.deg=S.f.deg.length===1&&S.f.deg[0]==="BCA"?[]:["BCA"]}},
+ {l:"💸 Under ₹1.5L",on:()=>S.f.fee<=150000,go:()=>{S.f.fee=S.f.fee<=150000?MAXFEE:150000}},
+ {l:"🛡️ NAAC A++",on:()=>S.f.acc.includes("NAAC A++"),go:()=>{S.f.acc=S.f.acc.includes("NAAC A++")?S.f.acc.filter(x=>x!=="NAAC A++"):[...S.f.acc,"NAAC A++"]}},
+ {l:"🏆 NIRF Top 50",on:()=>S.f.nirf.includes("50"),go:()=>{S.f.nirf=S.f.nirf.includes("50")?[]:["50"]}},
+ {l:"⚡ 1-year",on:()=>S.f.dur.length===1&&S.f.dur[0]==="1",go:()=>{S.f.dur=S.f.dur.length===1&&S.f.dur[0]==="1"?[]:["1"]}}];
+function quick(i){QUICK[i].go();renderPick()}
 function card(p){const on=S.sel.includes(p.id),full=S.sel.length>=4&&!on;
-  return `<button class="pc ${on?"on":""} ${full?"dim":""}" onclick="tog('${p.id}')" aria-pressed="${on}">
-   <span class="pc-u">${mark(p.u,18)} ${SHORT[p.u]}</span><span class="cb"></span>
+  return `<button class="pc ${on?"on":""} ${full?"dim":""} ${lastTog===p.id&&on?"pop":""}" style="--uc:hsl(${U[p.u].h} 70% 45%)" onclick="tog('${p.id}')" aria-pressed="${on}">
+   <span class="acc-bar"></span><span class="pc-u">${mark(p.u,18)} ${SHORT[p.u]}</span><span class="cb">${on?S.sel.indexOf(p.id)+1:""}</span>
    <span class="pc-t">${p.name}</span>
    <span class="meta">${I.clock} ${p.yrs} ${p.yrs>1?"Years":"Year"} · Online · ${inr(p.fee)}</span>
    <span class="meta">${I.award} ${chipsFor(p.u)}</span></button>`}
 function tog(id){
   const i=S.sel.indexOf(id);
+  lastTog=id;
   if(i>=0)S.sel.splice(i,1);
   else{if(S.sel.length>=4){toast("You can compare up to 4 programs. Remove one first.");return}
     const p=BY[id],o=S.sel.map(x=>BY[x]).find(x=>x.lvl!==p.lvl);
     S.sel.push(id);if(o)toast(`Heads up: you're mixing ${p.lvl==="UG"?"an undergraduate":"a postgraduate"} program with ${o.lvl==="UG"?"undergraduate":"postgraduate"} ones`)}
   save();
   if($("#ov").classList.contains("open")){if(S.view==="pick")renderPick(3);else renderCmp(true)}
+  lastTog=null;
   drawHome();
 }
 function goCmp(){if(S.sel.length<2)return;S.view="cmp";S.fopen=false;history.replaceState(null,"","#/compare/"+S.sel.join(","));render()}
@@ -628,7 +720,7 @@ function bestIdx(v,dir){const n=v.map(x=>x==null||isNaN(x)?NaN:x);const ok=n.fil
   const t=dir==="min"?Math.min(...ok):Math.max(...ok);if(ok.length===n.length&&ok.every(x=>x===t))return[];return n.map((x,i)=>x===t?i:-1).filter(i=>i>=0)}
 function buildRows(ps){
   const R=[];const sec=t=>R.push({sec:t});
-  const row=(l,vals,o={})=>R.push({l,tip:o.tip||"",vals,raw:o.raw||vals,best:o.best?bestIdx(o.best[0],o.best[1]):[]});
+  const row=(l,vals,o={})=>R.push({l,tip:o.tip||"",vals,raw:o.raw||vals,bar:o.bar,best:o.best?bestIdx(o.best[0],o.best[1]):[]});
   const sm=ps.map(p=>sam(p.u));
   sec("Program Basics");
   row("Program name",ps.map(p=>p.name),{tip:"Full program title as listed by the university"});
@@ -638,20 +730,20 @@ function buildRows(ps){
   row("Education mode",ps.map(()=>"Online"));
   row("Duration",ps.map(p=>p.yrs+(p.yrs>1?" years":" year")),{best:[ps.map(p=>p.yrs),"min"],tip:"Shorter is marked best"});
   sec("Cost");
-  row("Total fees",ps.map(p=>inr(p.fee)+(p.verified?'<small style="color:var(--green);font-size:11.5px">Verified on site</small>':"")),{raw:ps.map(p=>p.fee),best:[ps.map(p=>p.fee),"min"],tip:"Full program fee"});
-  row("Fees per year",ps.map(p=>inr(p.fee/p.yrs)),{raw:ps.map(p=>Math.round(p.fee/p.yrs)),best:[ps.map(p=>p.fee/p.yrs),"min"]});
+  row("Total fees",ps.map(p=>inr(p.fee)+(p.verified?'<small style="color:var(--green);font-size:11.5px">Verified on site</small>':"")),{raw:ps.map(p=>p.fee),best:[ps.map(p=>p.fee),"min"],bar:ps.map(p=>p.fee),tip:"Full program fee"});
+  row("Fees per year",ps.map(p=>inr(p.fee/p.yrs)),{raw:ps.map(p=>Math.round(p.fee/p.yrs)),best:[ps.map(p=>p.fee/p.yrs),"min"],bar:ps.map(p=>p.fee/p.yrs)});
   row("EMI availability",ps.map(p=>`Yes<small style="color:var(--mut);font-size:12.5px">from ${inr(Math.round(p.fee/24/100)*100)}/mo</small>`),{raw:ps.map(p=>Math.round(p.fee/24/100)),best:[ps.map(p=>p.fee/24),"min"],tip:"No-cost EMI over 24 months (sample)"});
   sec("Trust & Recognition");
   row("UGC recognition",ps.map(p=>ugc(p.u)?"Yes":"No"));
   row("Accreditations",ps.map(p=>accIcons(p.u)),{raw:ps.map(p=>U[p.u].b.join()),best:[ps.map(p=>U[p.u].b.length),"max"],tip:"More recognitions marked best. Hover an icon for its name."});
   row("NAAC grade",ps.map(p=>U[p.u].naac),{best:[ps.map(p=>NAAC_ORD[U[p.u].naac]),"max"]});
-  row("NAAC score",sm.map(s=>s.score.toFixed(2)),{best:[sm.map(s=>s.score),"max"]});
+  row("NAAC score",sm.map(s=>s.score.toFixed(2)),{best:[sm.map(s=>s.score),"max"],bar:sm.map(s=>s.score),barMax:4});
   row("NIRF rank",ps.map(p=>U[p.u].nirf?"#"+U[p.u].nirf:'<span style="color:var(--mut)">Not ranked</span>'),{raw:ps.map(p=>U[p.u].nirf||0),best:[ps.map(p=>U[p.u].nirf),"min"],tip:"Lower is better"});
   row("Student rating",sm.map(s=>starsHTML(s.rating)),{raw:sm.map(s=>s.rating),best:[sm.map(s=>s.rating),"max"]});
   row("Ownership type",ps.map(p=>U[p.u].own));
   row("Established",ps.map(p=>U[p.u].est),{best:[ps.map(p=>U[p.u].est),"min"],tip:"Older institutions marked best"});
   sec("Career Outcomes");
-  row("Placements",sm.map(s=>`<div class="logos">${s.comp.map(i=>`<span class="lg" style="color:${COC[i]}">${CO[i]}</span>`).join("")}</div>`),{raw:sm.map(s=>s.comp.join()),best:[sm.map(s=>s.comp.length),"max"],tip:"Recruiters that hired from this university (sample)"});
+  row("Placements",sm.map(s=>`<div class="logos">${s.comp.map(i=>`<span class="lg" style="color:${COC[i]}">${CO[i]}</span>`).join("")}</div>`),{raw:sm.map(s=>s.comp.join()),best:[sm.map(s=>s.comp.length),"max"],bar:sm.map(s=>s.comp.length),tip:"Recruiters that hired from this university (sample)"});
   row("Placement assistance",ps.map(()=>"Yes"));
   row("Industry-ready curriculum",ps.map(()=>"Yes"));
   row("Program outcomes",ps.map(p=>`<div class="lst">${OUT[p.deg]}</div>`),{raw:ps.map(p=>p.deg)});
@@ -670,26 +762,33 @@ function buildRows(ps){
   return R;
 }
 const TEASER=4;
+const SEC_E={"Program Basics":"📘","Cost":"💰","Trust & Recognition":"🛡️","Career Outcomes":"🚀","Eligibility":"✅","Resources":"📚","Support":"💬"};
+let justUnlocked=false,lastTog=null;
+function winsOf(ps){const rows=buildRows(ps),w=ps.map(()=>0);let tot=0;rows.forEach(r=>{if(!r.sec&&r.best.length){tot++;r.best.forEach(i=>w[i]++)}});const mx=Math.max(...w);const lead=w.filter(x=>x===mx).length===1?w.indexOf(mx):-1;return{w,tot,lead}}
 function tableHTML(ps,opts={}){
   const n=ps.length,rows=buildRows(ps),locked=!S.auth&&!opts.full;
-  let out=`<div class="ct" style="--n:${n}"><div class="tr th"><div class="tl"></div>${ps.map((p,i)=>`<div>
+  const W=winsOf(ps),showWin=!locked&&W.lead>=0;
+  let out=`<div class="ct ${justUnlocked&&!opts.noRm?"reveal":""}" style="--n:${n}"><div class="tr th"><div class="tl"></div>${ps.map((p,i)=>`<div class="colh ${showWin&&W.lead===i?"win":""}" style="--c:hsl(${U[p.u].h} 70% 42%)">
+     ${showWin&&W.lead===i?`<span class="crown">🏅 BEST OVERALL</span>`:""}
      ${opts.noRm||n<=2?"":`<button class="rm" title="Remove" onclick="tog('${p.id}')">${I.xs}</button>`}
-     <span class="num">${i+1}</span><b>${SHORT[p.u]}</b><a class="vc" href="#" onclick="toast('Demo: opens the ${p.name.replace(/'/g,"")} page');return false">View Course ${I.right}</a></div>`).join("")}</div>`;
+     <span class="lm">${mark(p.u,28)}<i>${i+1}</i></span><b>${SHORT[p.u]}</b><span class="pn2">${p.name}</span>${locked?"":`<span class="fee">${inr(p.fee)}</span>`}<a class="vc" href="#" onclick="toast('Demo: opens the ${p.name.replace(/'/g,"")} page');return false">View Course ${I.right}</a></div>`).join("")}</div>`;
   let alt=0,shown=0,hidden=0,pendingSec=null,dataRows=0;
   for(const r of rows){
     if(r.sec){pendingSec=r.sec;alt=0;continue}
     dataRows++;
-    if(locked&&dataRows>TEASER)continue;
+    const blur=locked&&dataRows>TEASER;
+    if(blur&&(opts.noRm||dataRows>TEASER+7))continue;
     const same=r.raw.every(v=>String(v)===String(r.raw[0]));
     if(S.diff&&same&&n>1){hidden++;continue}
-    if(pendingSec){out+=`<div class="tsec">${pendingSec}</div>`;pendingSec=null}
-    const fade=locked&&dataRows===TEASER;
-    out+=`<div class="tr ${alt++%2?"alt":""} ${fade?"fadeout":""}"><div class="tl">${r.l}${r.tip||1?`<span title="${r.tip||r.l}">${I.info}</span>`:""}</div>${r.vals.map((v,i)=>{const b=r.best.includes(i);return `<div class="td ${b?"best":""}">${v}${b?`<span class="bv">${I.chk} Best value</span>`:""}</div>`}).join("")}</div>`;
+    if(pendingSec){out+=`<div class="tsec"><span class="se">${SEC_E[pendingSec]||"•"}</span>${pendingSec}</div>`;pendingSec=null}
+    const fade=false;
+    const mx=r.bar?Math.max(...r.bar):0;
+    out+=`<div class="tr ${alt++%2?"alt":""} ${blur?"blur":""}" ${justUnlocked&&!opts.noRm?`style="animation-delay:${Math.min(shown,30)*28}ms"`:""}><div class="tl">${r.l}${r.tip||1?`<span title="${r.tip||r.l}">${I.info}</span>`:""}</div>${r.vals.map((v,i)=>{const b=r.best.includes(i);return `<div class="td ${b?"best":""}">${v}${r.bar?`<i class="mbar"><b style="width:${Math.max(6,r.bar[i]/mx*100)}%"></b></i>`:""}${b?`<span class="bv">🏆 Best value</span>`:""}</div>`}).join("")}</div>`;
     shown++;
   }
   out+="</div>";
   if(S.diff&&hidden)out=out.replace('<div class="tsec">',`<div class="diffnote">${hidden} row${hidden>1?"s":""} with identical values hidden</div><div class="tsec">`);
-  return {html:out,lockedCount:rows.filter(r=>!r.sec).length-TEASER};
+  return {html:out,lockedCount:rows.filter(r=>!r.sec).length-TEASER,W};
 }
 function renderCmp(keep){
   const sc=$(".tscroll")?$(".tscroll").scrollTop:0;
@@ -705,14 +804,37 @@ function renderCmp(keep){
       <button class="btn btn-pink" onclick="openShare()">${I.share} Share</button>
     </div>
     <button class="x" aria-label="Close" onclick="closeModal()">${I.x}</button></div>
-   <div class="cmp"><div class="tscroll">${t.html}${S.auth?`<p class="sample">Programs, durations, universities and accreditation badges are from yourdegree.com. Fees except verified ones, NAAC scores, ratings, placements and EMI are sample data for this prototype.</p>`:gateHTML(t.lockedCount,ps)}</div></div>`;
+   <div class="cmp"><div class="tscroll">${S.diff?"":glanceHTML(ps,t.W)}${t.html}${S.auth?`<p class="sample">Programs, durations, universities and accreditation badges are from yourdegree.com. Fees except verified ones, NAAC scores, ratings, placements and EMI are sample data for this prototype.</p>`:`<div class="gatewrap">${gateHTML(t.lockedCount,ps)}</div>`}</div></div>`;
   if(keep)$(".tscroll").scrollTop=sc;
+  justUnlocked=false;
 }
+
+function glanceHTML(ps,W){
+  const locked=!S.auth;
+  const M=[
+   {ic:"💰",l:"Lowest fees",c:"#16A34A",v:ps.map(p=>p.fee),d:"min",f:p=>inr(p.fee)},
+   {ic:"🏆",l:"Best NIRF rank",c:"#D97706",v:ps.map(p=>U[p.u].nirf),d:"min",f:p=>"NIRF #"+U[p.u].nirf},
+   {ic:"🛡️",l:"Top NAAC grade",c:"#2563EB",v:ps.map(p=>NAAC_ORD[U[p.u].naac]),d:"max",f:p=>"NAAC "+U[p.u].naac},
+   {ic:"⚡",l:"Finish fastest",c:"#7C3AED",v:ps.map(p=>p.yrs),d:"min",f:p=>p.yrs+(p.yrs>1?" years":" year"),free:1}];
+  const cards=M.map(m=>{const b=bestIdx(m.v,m.d);let body;
+    if(locked&&!m.free)body=`<b class="gl">${I.lk} Sign up to see</b><span class="gv" style="color:var(--mut);font-weight:400">Winner hidden</span>`;
+    else if(!b.length)body=`<b>It's a tie</b><span class="gv">${m.f(ps[0])}</span>`;
+    else{const p=ps[b[0]];body=`<b>${mark(p.u,16)} ${SHORT[p.u]}${b.length>1?` +${b.length-1}`:""}</b><span class="gv">${m.f(p)}</span>`}
+    return `<div class="gc" style="--c:${m.c}"><span class="gi">${m.ic}</span><small>${m.l}</small>${body}</div>`}).join("");
+  let hero;
+  if(locked)hero=`<div class="gc gbig"><span class="gi">🏅</span><small>Best overall</small><b class="gl">${I.lk} Unlock to reveal the winner</b><span class="gv">Scored across ${W.tot}+ categories</span></div>`;
+  else if(W.lead<0)hero=`<div class="gc gbig"><span class="gi">🤝</span><small>Best overall</small><b>Too close to call</b><span class="gv">Tied on categories won. Check the rows that matter to you.</span></div>`;
+  else{const p=ps[W.lead];hero=`<div class="gc gbig"><span class="gi">🏅</span><small>Best overall</small><b>${SHORT[p.u]}</b><span class="gv">Wins ${W.w[W.lead]} of ${W.tot} categories</span><span class="wins">${ps.map((_,i)=>`<i class="${i===W.lead?"on":""}" title="${SHORT[ps[i].u]}: ${W.w[i]} wins" style="flex:${W.w[i]||.3}"></i>`).join("")}</span></div>`}
+  return `<div class="glance" style="--n:${ps.length}">${hero}${cards}</div>`;
+}
+function confetti(){const c=document.createElement("canvas");c.id="confetti";document.body.appendChild(c);const x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const C=["#EB2A3A","#FBBF24","#22C55E","#3B82F6","#F472B6","#fff"];const ps=Array.from({length:140},()=>({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:C[Math.random()*C.length|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));
+  let f=0;(function tick(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<130)requestAnimationFrame(tick);else c.remove()})()}
 
 /* ---------- sign-up gate ---------- */
 function gateHTML(nLocked,ps){
   const lockList=["Fees & EMI","NAAC grade","NIRF rank","Student rating","Placements","Eligibility","Syllabus","Counsellor contact"];
-  if(S.gate==="teaser")return `<div class="gate"><div class="lock">${I.lock}</div><h4>${nLocked} more data points locked</h4>
+  if(S.gate==="teaser")return `<div class="gate"><div class="lock">${I.lock}</div><div class="unlockstrip"><span>🏅 Best overall pick</span><span>💰 Fees &amp; EMI</span><span>🏆 Rankings</span></div><h4>${nLocked} more data points locked</h4>
      <p>Sign up for free to unlock fees, EMI options, rankings, placements, eligibility and more for these ${ps.length} programs.</p>
      <div class="lchips">${lockList.map(x=>`<span>${I.lk} ${x}</span>`).join("")}</div>
      <button class="btn btn-red" onclick="S.gate='form';renderCmp(true);setTimeout(()=>$('#gName').focus(),30)">Sign up for free</button>
@@ -750,7 +872,7 @@ function otpIn(el,i){el.value=el.value.replace(/\D/g,"");const all=[...document.
 function otpKey(e,i){if(e.key==="Backspace"&&!e.target.value&&i>0)document.querySelectorAll("#otp input")[i-1].focus()}
 function verify(){const code=[...document.querySelectorAll("#otp input")].map(x=>x.value).join("");
   if(code!=="1234"){const o=$("#otp");o.classList.remove("bad");void o.offsetWidth;o.classList.add("bad");toast(code.length<4?"Enter all 4 digits":"That code didn't match. Try 1234.");return}
-  S.auth=true;localStorage.ydc4_auth="1";S.gate="teaser";renderCmp(true);toast("✓ Unlocked. All rows are now visible.");}
+  S.auth=true;localStorage.ydc4_auth="1";S.gate="teaser";justUnlocked=true;renderCmp();confetti();toast("🎉 Unlocked! Here's your full comparison.");}
 
 /* ---------- share & pdf ---------- */
 const shareURL=()=>location.origin+location.pathname+"#/compare/"+S.sel.join(",");
@@ -781,7 +903,7 @@ function drawHome(){
   $("#heroStars").innerHTML=`<span class="rate" style="display:inline-flex">${[1,2,3,4,5].map(i=>`<span class="${i<5?"":"off"}" style="${i<5?"":"color:#667085"}">${I.star}</span>`).join("")}</span>`;
   $("#heroStats").innerHTML=[[hp.yrs+" Years","Online Program"],[inr(hp.fee),"Program Fee (sample)"],["#"+U.DYP.nirf,"NIRF Ranking"],["400+","Learners"]].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
   $("#rail").innerHTML=FEAT.map(id=>{const p=BY[id],im=IMG[p.deg]||IMG.MBA,on=S.sel.includes(id);
-    return `<article class="dc"><div class="dimg" style="background:radial-gradient(circle at 70% 30%,${im[1]},${im[0]})"><span class="ico">${im[2]}</span>
+    return `<article class="dc"><div class="dimg" style="background:radial-gradient(circle at 70% 30%,${im[1]},${im[0]})"><span class="ico">${im[2]}</span><span class="tag">${p.deg} · ${p.yrs} ${p.yrs>1?"years":"year"}</span>
       <button class="addc ${on?"on":""}" onclick="tog('${id}')">${on?I.chk+" Added":"+ Compare"}</button></div>
       <div class="db"><div class="du">${mark(p.u,22)} ${U[p.u].n}</div><h4>${p.name}</h4>
       <div class="meta">${I.clock} ${p.yrs} Years · Online</div><div class="meta">${I.award} ${chipsFor(p.u)}</div>
@@ -792,7 +914,7 @@ function drawHome(){
   const n=S.sel.length,tr=$("#tray");
   tr.classList.toggle("show",n>0&&!$("#ov").classList.contains("open"));
   tr.innerHTML=`<div class="tn">${n} of 4 selected<small>${n<2?"Add 1 more to compare":"Ready to compare"}</small></div>
-    <div class="slots slotsT">${S.sel.map(id=>{const p=BY[id];return `<button class="slot f" onclick="tog('${id}')"><span>${p.deg} · ${AB(p.u)}</span>${I.xs}</button>`}).join("")}</div>
+    <div class="slots slotsT">${S.sel.map(id=>{const p=BY[id];return `<button class="slot f" onclick="tog('${id}')">${mark(p.u,13)}<span>${p.deg} · ${AB(p.u)}</span>${I.xs}</button>`}).join("")}</div>
     <button class="btn btn-red" onclick="${n>=2?"openModal('cmp');goCmp()":"openModal()"}">${I.bars} ${n>=2?"Compare now":"Add programs"}</button>`;
 }
 function compareHero(){if(!S.sel.includes("dyp-3")&&S.sel.length<4){S.sel.unshift("dyp-3");save()}openModal()}
