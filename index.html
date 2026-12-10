@@ -230,6 +230,36 @@ main{padding:26px 0 140px}
 .sgrid button:hover,.sgrid a:hover{background:var(--bg);border-color:#222}
 .toast{position:fixed;left:24px;bottom:24px;z-index:90;background:#fff;color:var(--ink);border-radius:12px;padding:14px 18px;box-shadow:0 6px 24px rgba(0,0,0,.18);display:flex;gap:10px;align-items:center;font-weight:500;transform:translateY(20px);opacity:0;transition:.25s;pointer-events:none;max-width:calc(100vw - 48px)}
 .toast.show{transform:none;opacity:1}
+/* left filter sidebar (fields from the live yourdegree.com compare widget) */
+.pbw{flex:1;min-height:0;display:flex}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column}
+.fside{width:272px;flex:none;border-right:1px solid var(--line2);overflow-y:auto;padding:18px 22px 30px}
+#pick .fbtn{display:none}
+.fsh{display:flex;align-items:center;justify-content:space-between;height:44px;margin-bottom:4px}
+.fsh b{font-size:18px;font-weight:600}
+.fsh .u{font-size:14px}
+.fg{border-bottom:1px solid var(--line2);padding:4px 0 12px}
+.fg:last-child{border-bottom:0}
+.fg.shut{padding-bottom:4px}
+.fgh{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 0 6px;font-size:15.5px;font-weight:600;text-align:left}
+.fgh svg{transform:rotate(180deg);transition:transform .2s;color:var(--g)}
+.fg.shut .fgh svg{transform:none}
+.fgb .ck{font-size:14.5px;gap:12px;padding:7px 0;line-height:1.3}
+.fgb .ck .b{width:20px;height:20px;border-radius:5px}
+.fgb .ck.sub{font-size:13.5px;color:#484848;padding:5px 0}
+.fgb .ck.sub .b{width:18px;height:18px}
+.drow{display:flex;align-items:center}
+.drow .ck{flex:1;min-width:0}
+.dexp{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--g);position:relative;flex:none}
+.dexp:hover{background:var(--bg);color:var(--ink)}
+.dexp.open svg{transform:rotate(180deg)}
+.dexp i{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.dsub{margin:0 0 6px 9px;padding-left:22px;border-left:1px solid var(--line)}
+.fmore{font-size:14px;font-weight:600;text-decoration:underline;padding:8px 0 2px}
+.feev{font-size:14.5px;color:var(--g);margin:6px 0 10px}.feev b{color:var(--ink);font-weight:600}
+.fsl{width:100%;accent-color:#222}
+.feer{display:flex;justify-content:space-between;font-size:12.5px;color:var(--g);margin-top:4px}
+.fdb{padding-top:6px!important}
 /* real photos and logos */
 .ph .cimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .card:hover .ph .cimg{transform:scale(1.04)}
@@ -355,6 +385,7 @@ a.lnk{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decora
   .gal{grid-template-columns:1fr;grid-template-rows:240px;margin:0 -24px;border-radius:0}.gal>div:not(:first-child){display:none}.gal>div:first-child{grid-row:auto}
   .learn{grid-template-columns:1fr}.similar .grid{grid-template-columns:1fr}
   .dlg.xl{height:96vh;height:96dvh}
+  .fside{display:none}#pick .fbtn{display:flex!important}
   .ptools{padding:14px 16px 4px}.spill{height:48px}#pick .fbtn{height:48px;width:48px;padding:0;justify-content:center}#pick .fbtn .ft{display:none}#pick .fbtn{display:flex}
   #pick .cats{padding:0 16px;height:70px;gap:24px}
   .pscroll{padding:16px}.pscroll .resline p{display:none}.pscroll .grid{grid-template-columns:1fr 1fr;gap:22px 12px}
@@ -418,11 +449,13 @@ a.lnk{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decora
 <div class="ov" id="ovC" onclick="if(event.target===this)closeModal()"><div class="dlg xl" role="dialog" aria-modal="true" aria-label="Compare programs">
   <section class="view" id="pick">
     <div class="dh"><button class="ib" aria-label="Close" onclick="closeModal()"><span class="sic" data-ic="x:16:2.2"></span></button><h2>Compare programs</h2><span></span></div>
+    <div class="pbw"><aside class="fside" id="fside" aria-label="Filters"></aside><div class="pmain">
     <div class="ptools">
       <label class="spill"><span class="sic" data-ic="search:18:2.2"></span><input id="q" placeholder="Search programs or universities" autocomplete="off" oninput="S.q=this.value;S.shown=24;renderHome()"></label>
       <button class="fbtn" onclick="openFilters()"><span class="sic" data-ic="sliders:16:2"></span><span class="ft">Filters</span><span class="n" id="fcount" hidden></span></button>
     </div>
     <div class="pscroll" id="pscroll"><div class="resline"><h1 id="rh"></h1><p>Select up to 4 programs</p></div><div class="grid" id="grid"></div><div class="more" id="more"></div></div>
+    </div></div>
     <div class="pfoot" id="cbarIn"></div>
   </section>
   <section class="view page" id="cmp" aria-label="Comparison"></section>
@@ -523,20 +556,20 @@ const MINFEE=Math.floor(Math.min(...P.map(p=>p.fee))/10000)*10000;
 const MAXFEE=Math.ceil(Math.max(...P.map(p=>p.fee))/10000)*10000;
 
 const S={sel:(JSON.parse(localStorage.ydc4_sel||"[]")).filter(id=>BY[id]),auth:localStorage.ydc4_auth==="1",
-  f:{deg:[],u:[],st:[],dur:"",fee:MAXFEE},fx:{},q:"",shown:24,diff:false,step:"phone",phone:"",form:{}};
+  f:{deg:[],sp:[],u:[],st:[],dur:[],fee:MAXFEE},fx:{},q:"",shown:24,diff:false,step:"phone",phone:"",form:{}};
 const save=()=>{localStorage.ydc4_sel=JSON.stringify(S.sel)};
 
 /* ---------- filtering ---------- */
 function match(p,skip){
   const f=S.f;
-  if(skip!=="deg"&&f.deg.length&&!f.deg.includes(p.deg))return false;
+  if(skip!=="deg"&&(f.deg.length||f.sp.length)){const sp=f.sp.filter(s=>s.startsWith(p.deg+"|"));if(!(f.sp.includes(p.deg+"|"+p.spec)||(f.deg.includes(p.deg)&&!sp.length)))return false}
   if(skip!=="u"&&f.u.length&&!f.u.includes(p.u))return false;
   if(skip!=="st"&&f.st.length&&!f.st.includes(p.st))return false;
-  if(skip!=="dur"&&f.dur&&String(p.yrs)!==f.dur)return false;
+  if(skip!=="dur"&&f.dur.length&&!f.dur.includes(String(p.yrs)))return false;
   if(skip!=="fee"&&p.fee>f.fee)return false;
   if(S.q){const hay=(p.name+" "+U[p.u].n+" "+U[p.u].s+" "+p.deg+" "+p.st).toLowerCase();if(!S.q.toLowerCase().split(/\s+/).every(w=>hay.includes(w)))return false}
   return true}
-const nFilters=()=>{const f=S.f;return f.deg.length+f.u.length+f.st.length+(f.dur?1:0)+(f.fee<MAXFEE?1:0)};
+const nFilters=()=>{const f=S.f;return f.deg.length+f.sp.length+f.u.length+f.st.length+f.dur.length+(f.fee<MAXFEE?1:0)};
 const list=()=>P.filter(p=>match(p)).sort((a,b)=>a.rec-b.rec);
 
 /* ---------- home ---------- */
@@ -571,38 +604,40 @@ function tog(id){const i=S.sel.indexOf(id);
     const p=BY[id],o=S.sel.map(x=>BY[x]).find(x=>x.lvl!==p.lvl);S.sel.push(id);
     if(o)toast(ic("info",18)+"You're mixing undergraduate and postgraduate programs")}
   save();renderHome();renderSim();if(S.view==="cmp")renderCmp(true)}
-function clearAll(){S.f={deg:[],u:[],st:[],dur:"",fee:MAXFEE};S.q="";$("#q").value="";S.shown=24;renderHome()}
+function clearAll(){S.f={deg:[],sp:[],u:[],st:[],dur:[],fee:MAXFEE};S.q="";$("#q").value="";S.shown=24;renderFilters()}
 
 /* ---------- filters dialog ---------- */
 function openFilters(sec){openOv("ovF");renderFilters();if(sec){const el=$("#fs-"+sec);if(el)el.scrollIntoView({block:"start"})}}
-function renderFilters(){
-  const f=S.f,X=S.fx,cnt=P.filter(p=>match(p)).length,keep=$("#dlgF .db")?$("#dlgF .db").scrollTop:0;
-  const bins=24,w=(MAXFEE-MINFEE)/bins,hs=Array(bins).fill(0);P.filter(p=>match(p,"fee")).forEach(p=>hs[Math.min(bins-1,Math.floor((p.fee-MINFEE)/w))]++);const hm=Math.max(...hs,1);
-  const DI={MBA:"cap","MBA Plus":"award",MCA:"code","M.Sc":"flask","M.Com":"brief",MA:"pen",BBA:"growth",BCA:"term","B.Com":"ledger",BA:"book"};
-  const degAll=DORD.filter(d=>P.some(p=>p.deg===d)),degShown=X.deg?degAll:degAll.slice(0,4);
-  const chip=(on,l,fn)=>`<button class="chip ${on?"on":""}" onclick="${fn}">${l}</button>`;
-  const ck=(k,v,l)=>`<label class="ck"><input type="checkbox" ${f[k].includes(v)?"checked":""} onchange="fT('${k}','${v}')"><span class="b">${ic("check",14,3)}</span>${l}</label>`;
-  const uKeys=Object.keys(U).sort((a,b)=>U[a].n.localeCompare(U[b].n)),uShown=X.uall?uKeys:uKeys.slice(0,6);
+function filterBody(){
+  const f=S.f,X=S.fx;
+  const box=(k,v,l,sub)=>`<label class="ck ${sub?"sub":""}"><input type="checkbox" ${f[k].includes(v)?"checked":""} onchange="fT('${k}','${v.replace(/'/g,"\\'")}')"><span class="b">${ic("check",12,3)}</span><span class="l">${l}</span></label>`;
+  const grp=(key,title,body)=>`<div class="fg ${X["c_"+key]?"shut":""}"><button class="fgh" onclick="S.fx.c_${key}=!S.fx.c_${key};renderFilters()" aria-expanded="${!X["c_"+key]}">${title}${ic("chev",18,2)}</button>${X["c_"+key]?"":`<div class="fgb">${body}</div>`}</div>`;
+  const more=(key,n,shown)=>n>shown?`<button class="fmore" onclick="S.fx.${key}=!S.fx.${key};renderFilters()">${S.fx[key]?"Show less":"Show all "+n}</button>`:"";
+  const dc={};P.forEach(p=>dc[p.deg]=(dc[p.deg]||0)+1);const degs=Object.keys(dc).sort((a,b)=>dc[b]-dc[a]),dShown=X.dall?degs:degs.filter((d,i)=>i<7||f.deg.includes(d)||f.sp.some(s=>s.startsWith(d+"|")));
+  const specs=d=>[...new Set(P.filter(p=>p.deg===d).map(p=>p.spec))].sort();
+  const degHTML=dShown.map(d=>{const sp=specs(d),open=X["o_"+d],on=f.sp.some(s=>s.startsWith(d+"|"));
+    return `<div class="drow">${box("deg",d,"Online "+d)}${sp.length>1?`<button class="dexp ${open?"open":""}" aria-label="${open?"Hide":"Show"} ${d} specialisations" onclick="S.fx['o_${d}']=!S.fx['o_${d}'];renderFilters()">${ic("chev",16,2)}${on&&!open?"<i></i>":""}</button>`:""}</div>
+      ${open?`<div class="dsub">${sp.map(s=>box("sp",d+"|"+s,s,1)).join("")}</div>`:""}`}).join("");
+  const uk=Object.keys(U).sort((a,b)=>U[a].n.localeCompare(U[b].n)),uShown=X.uall?uk:uk.filter((u,i)=>i<7||f.u.includes(u));
   const states=[...new Set(P.map(p=>p.st))].sort();
-  $("#dlgF").innerHTML=`<div class="dh"><button class="ib" aria-label="Close" onclick="closeOv('ovF')">${ic("x",16,2.2)}</button><h2>Filters</h2><span></span></div>
-   <div class="db">
-    <div class="fs"><h3>Degree type</h3>
-      <div class="tiles">${degShown.map(d=>`<button class="tile ${f.deg.includes(d)?"on":""}" onclick="fT('deg','${d}')">${ic(DI[d]||"cap",30,1.5)}<b>${d}</b></button>`).join("")}</div>
-      ${X.deg?"":`<button class="u more2" onclick="S.fx.deg=1;renderFilters()">Show more</button>`}</div>
-    <div class="fs" id="fs-fee"><h3>Fees</h3><p>Total program fee</p>
-      <div class="hist">${hs.map((h,i)=>`<i class="${MINFEE+i*w>f.fee?"off":""}" style="height:${h?Math.max(6,h/hm*100):0}%"></i>`).join("")}</div>
-      <div class="rng"><input type="range" min="${MINFEE+10000}" max="${MAXFEE}" step="5000" value="${f.fee}" aria-label="Maximum fee" oninput="S.f.fee=+this.value;liveFee()" onchange="renderFilters()"></div>
-      <div class="rngv"><div><small>Minimum</small>${inr(MINFEE)}</div><span class="dash"></span><div><small>Maximum</small><span id="fmax">${f.fee<MAXFEE?inr(f.fee):inr(MAXFEE)+"+"}</span></div></div></div>
-    <div class="fs"><h3>Duration</h3><div class="chips">${[["","Any"],["1","1 year"],["2","2 years"],["3","3 years"]].map(([v,l])=>chip(f.dur===v,l,`S.f.dur='${v}';renderFilters()`)).join("")}</div></div>
-    <div class="fs"><h3>Location</h3><div class="chips">${states.map(s=>chip(f.st.includes(s),s,`fT('st','${s}')`)).join("")}</div></div>
-    <div class="fs"><h3>University</h3><div class="cks">${uShown.map(u=>ck("u",u,SHORT[u])).join("")}</div>
-      ${X.uall?"":`<button class="u more2" onclick="S.fx.uall=1;renderFilters()">Show all ${uKeys.length} universities</button>`}</div>
-   </div>
-   <div class="df">${nFilters()?`<button class="u" onclick="clearAll();renderFilters()">Clear all</button>`:"<span></span>"}<button class="btn btn-d" ${cnt?"":"disabled"} onclick="closeOv('ovF')">${cnt?`Show ${cnt} program${cnt>1?"s":""}`:"No matches"}</button></div>`;
-  $("#dlgF .db").scrollTop=keep;renderHome();
+  return grp("deg","Degree type",degHTML+more("dall",degs.length,7))
+   +grp("u","University",uShown.map(u=>box("u",u,U[u].n)).join("")+more("uall",uk.length,7))
+   +grp("st","Location",states.map(s=>box("st",s,s)).join(""))
+   +grp("dur","Duration",["1","2","3"].map(y=>box("dur",y,y+(y==="1"?" year":" years"))).join(""))
+   +grp("fee","Fees",`<div class="feev">Up to <b id="fmax">${inr(f.fee)}</b></div><input class="fsl" type="range" min="${MINFEE+10000}" max="${MAXFEE}" step="5000" value="${f.fee}" aria-label="Maximum fee" oninput="S.f.fee=+this.value;liveFee()" onchange="S.shown=24;renderFilters()"><div class="feer"><span>${inr(MINFEE)}</span><span>${inr(MAXFEE)}</span></div>`);
+}
+function renderFilters(){
+  const nf=nFilters(),side=$("#fside");
+  if(side){const sc=side.scrollTop;side.innerHTML=`<div class="fsh"><b>Filters</b>${nf?`<button class="u" onclick="clearAll()">Clear all</button>`:""}</div>${filterBody()}`;side.scrollTop=sc}
+  if($("#ovF").classList.contains("open")){const cnt=P.filter(p=>match(p)).length,db=$("#dlgF .db"),sc=db?db.scrollTop:0;
+    $("#dlgF").innerHTML=`<div class="dh"><button class="ib" aria-label="Close" onclick="closeOv('ovF')">${ic("x",16,2.2)}</button><h2>Filters</h2><span></span></div>
+     <div class="db fdb">${filterBody()}</div>
+     <div class="df">${nf?`<button class="u" onclick="clearAll()">Clear all</button>`:"<span></span>"}<button class="btn btn-d" ${cnt?"":"disabled"} onclick="closeOv('ovF')">${cnt?`Show ${cnt} program${cnt>1?"s":""}`:"No matches"}</button></div>`;
+    $("#dlgF .db").scrollTop=sc}
+  renderHome();
 }
 function fT(k,v){const a=S.f[k];S.f[k]=a.includes(v)?a.filter(x=>x!==v):[...a,v];S.shown=24;renderFilters()}
-function liveFee(){const f=S.f.fee;$("#fmax").textContent=f<MAXFEE?inr(f):inr(MAXFEE)+"+";const w=(MAXFEE-MINFEE)/24;document.querySelectorAll(".hist i").forEach((b,i)=>b.classList.toggle("off",MINFEE+i*w>f))}
+function liveFee(){document.querySelectorAll("#fmax").forEach(e=>e.textContent=inr(S.f.fee))}
 
 /* ---------- overlays ---------- */
 function openOv(id){$("#"+id).classList.add("open");document.body.style.overflow="hidden"}
@@ -764,6 +799,7 @@ function renderSim(){const g=$("#sim");if(!g)return;g.innerHTML=SIM.map(id=>card
 function compareThis(){if(!S.sel.includes(HP.id)&&S.sel.length<4){S.sel.unshift(HP.id);save()}openModal();renderSim()}
 document.querySelectorAll('.sic').forEach(s=>{const[n,z,w]=s.dataset.ic.split(':');s.outerHTML=ic(n,+z,+w)});
 renderPage();renderHome();setView("pick");route();
+renderFilters();
 </script>
 </body>
 </html>
