@@ -1,6 +1,7 @@
-# YourDegree — Compare programs (redesign prototype)
+# YourDegree – Compare Programs prototype (v4)
 
-Single-file clickable prototype of a redesigned compare flow for yourdegree.com.
+Built on the YourDegree design files (Your Degree.zip): program page, compare picker with filters, comparison table with sign-up gate (demo OTP 1234), share link and PDF.
+
 Open `index.html` (or serve the folder). Demo OTP: 1234.
 
 - Program list: live yourdegree.com compare catalogue (154 programs, 10 universities, Dec 2026)
