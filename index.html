@@ -676,7 +676,6 @@ function buildSecs(ps){
   row("Program page",ps.map(p=>`<a class="lnk" href="${p.url}" target="_blank" rel="noopener">${ic("share",15,2)}View on YourDegree</a>`),{raw:ps.map(()=>1)});
   return secs;
 }
-const FREE_SECS=1; // Overview is free; the rest unlock after sign-up
 function rowHTML(r,c){return `<div class="cg row" style="--c:${c}"><div class="lab">${r.l}${r.tip?`<span class="tip" title="${r.tip}">${ic("info",14,2)}</span>`:""}</div>${r.vals.map((v,i)=>{const w=r.best.includes(i);return `<div class="val ${w?"win":""}"><span class="v">${v}</span>${w?`<div class="best">${ic("check",14,2.6)}${r.bl}</div>`:""}</div>`}).join("")}${c>r.vals.length?"<div></div>":""}</div>`}
 S.view="pick";
 function setView(v){S.view=v;$("#pick").classList.toggle("on",v==="pick");$("#cmp").classList.toggle("on",v==="cmp")}
@@ -693,12 +692,7 @@ function renderCmp(keep){
   let hidden=0;
   const secHTML=(s)=>{const rows=s.rows.filter(r=>{const same=r.raw.every(v=>String(v)===String(r.raw[0]));if(S.diff&&same){hidden++;return false}return true});
     return rows.length?`<div class="sec"><h3>${s.t}</h3></div>${rows.map(r=>rowHTML(r,c)).join("")}`:""};
-  const free=secs.slice(0,S.auth?secs.length:FREE_SECS).map(secHTML).join("");
-  const lockedN=secs.slice(FREE_SECS).reduce((a,s)=>a+s.rows.length,0);
-  const lockedPrev=S.auth?"":`<div class="lockzone"><div class="rows">${secs.slice(FREE_SECS,FREE_SECS+1).map(s=>`<div class="sec"><h3>${s.t}</h3></div>${s.rows.map(r=>rowHTML(r,c)).join("")}`).join("")}</div>
-    <div class="gate"><h3>See the full comparison</h3><p>Sign up free to unlock ${lockedN} more details for these ${n} programs.</p>
-     <div class="gl">${[["rupee","Fees and fee per year"],["award","NAAC grade, NIRF rank and accreditations"],["shield","Eligibility criteria"],["dl","Brochure downloads"]].map(([i,t])=>`<div>${ic(i,22,1.6)}<span>${t}</span></div>`).join("")}</div>
-     <button class="btn btn-p" onclick="openAuth()">Continue with phone number</button><small>Free. No spam. Takes under a minute.</small></div></div>`;
+  const free=secs.map(secHTML).join("");
   pg.innerHTML=`<div class="ptop"><div class="wrap">
      <button class="ib" style="width:40px;height:40px" aria-label="Back to selection" onclick="showPick()">${ic("back",18,2.2)}</button><h2>Compare programs</h2>
      <div class="acts"><label class="difft" onclick="S.diff=!S.diff;renderCmp(true)"><span class="tg ${S.diff?"on":""}"></span>Only differences</label>
@@ -710,9 +704,8 @@ function renderCmp(keep){
         <b>${p.name}</b><span class="gr">${SHORT[p.u]}</span><span style="margin-top:4px"><b style="font-size:15.5px">${inr(p.fee)}</b> total</span></div>`).join("")}
        ${n<4?`<div class="colh"><button class="addcol" onclick="showPick()"><i>${ic("plus",20,1.8)}</i>Add a program</button></div>`:""}</div>
      ${S.diff&&hidden?"":""}${free}${S.diff&&hidden?`<p class="diffnote">${hidden} row${hidden>1?"s":""} with the same value for every program ${hidden>1?"are":"is"} hidden.</p>`:""}
-     ${lockedPrev}
      </div>
-     ${S.auth?`<p class="sample">All programs, fees and comparison values are from the live yourdegree.com compare catalogue (fetched December 2026). Photos and logos are from yourdegree.com.</p>`:""}
+     <p class="sample">All programs, fees and comparison values are from the live yourdegree.com compare catalogue (fetched December 2026). Photos and logos are from yourdegree.com.</p>
    </div>`;
   if(keep)pg.scrollTop=sc;
   pg.onscroll=()=>{const h=$("#hdr");if(h)$("#sn").classList.toggle("show",h.getBoundingClientRect().bottom<pg.getBoundingClientRect().top+70)};
