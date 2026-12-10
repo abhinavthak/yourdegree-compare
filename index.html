@@ -610,7 +610,7 @@ function renderBar(){const n=S.sel.length;
   fp.innerHTML=`<span class="stack">${S.sel.map(id=>{const p=BY[id];return `<span class="av" style="--tint:${tint(p.u)}">${illus(p)}</span>`}).join("")}</span>${n<2?`${n} selected · Add one more`:`Compare ${n} programs`}`;
   $("#cbarIn").innerHTML=`<div class="stack">${[0,1,2,3].map(i=>{const p=BY[S.sel[i]];return p?`<span class="av" style="--tint:${tint(p.u)}" title="${p.name} · ${SHORT[p.u]}">${illus(p)}</span>`:`<span class="av e"></span>`}).join("")}</div>
    <div class="ct1"><b>${n} of 4 selected</b><span>${n<2?"Add one more to compare":S.sel.map(id=>AB(BY[id].u)).join(", ")}</span></div>
-   <button class="u" style="margin-left:8px" onclick="S.sel=[];save();renderHome()">Clear</button>
+   ${n?`<button class="u" style="margin-left:8px" onclick="S.sel=[];save();renderHome();renderSim()">Clear</button>`:""}
    <button class="btn btn-p" ${n<2?"disabled":""} onclick="openCmp()">Compare</button>`}
 function tog(id){const i=S.sel.indexOf(id);
   if(i>=0)S.sel.splice(i,1);
@@ -651,7 +651,7 @@ function renderFilters(){
       ${acc("own","Ownership",f.own.length?f.own.join(", "):"",`<div class="cks">${["Private","Deemed","Government"].map(o=>ck("own",o,o==="Deemed"?"Deemed-to-be university":o+" university")).join("")}</div>`)}
     </div>
    </div>
-   <div class="df"><button class="u" onclick="clearAll();renderFilters()">Clear all</button><button class="btn btn-d" ${cnt?"":"disabled"} onclick="closeOv('ovF')">${cnt?`Show ${cnt} program${cnt>1?"s":""}`:"No matches"}</button></div>`;
+   <div class="df">${nFilters()?`<button class="u" onclick="clearAll();renderFilters()">Clear all</button>`:"<span></span>"}<button class="btn btn-d" ${cnt?"":"disabled"} onclick="closeOv('ovF')">${cnt?`Show ${cnt} program${cnt>1?"s":""}`:"No matches"}</button></div>`;
   $("#dlgF .db").scrollTop=keep;renderHome();
 }
 function fT(k,v){const a=S.f[k];S.f[k]=a.includes(v)?a.filter(x=>x!==v):[...a,v];S.shown=24;renderFilters()}
