@@ -141,17 +141,17 @@ main{padding:26px 0 140px}
 .tg::after{content:"";position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
 .tg.on{background:#222}.tg.on::after{transform:translateX(16px)}
 /* ---------- compare page ---------- */
-.page{position:fixed;inset:0;z-index:50;background:#fff;overflow-y:auto;display:none}
+.page{background:#fff;overflow-y:auto}
 .page.open{display:block;animation:fade .2s}
 .ptop{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line2)}
-.ptop .wrap{height:72px;display:flex;align-items:center;gap:14px;max-width:1280px;padding:0 40px}
+.ptop .wrap{height:64px;display:flex;align-items:center;gap:12px;max-width:none;padding:0 16px 0 12px}
 .ptop h2{font-size:18px;font-weight:600}
 .acts{margin-left:auto;display:flex;align-items:center;gap:4px}
 .act{height:36px;padding:0 10px;border-radius:8px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;text-decoration:underline}
 .act:hover{background:var(--bg)}
 .difft{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;margin-right:10px;cursor:pointer}
 .difft .tg{width:40px;height:24px}.difft .tg::after{width:20px;height:20px}.difft .tg.on::after{transform:translateX(16px)}
-.pbody{max-width:1280px;margin:0 auto;padding:36px 40px 120px}
+.pbody{padding:28px 32px 60px}
 .ptitle{margin-bottom:28px}
 .ptitle h1{font-size:30px;font-weight:700;letter-spacing:-.02em}
 .ptitle p{color:var(--g);margin-top:4px;font-size:16px}
@@ -165,7 +165,7 @@ main{padding:26px 0 140px}
 .addcol{border:1.5px dashed var(--line);border-radius:var(--r);aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--g);font-weight:600;transition:border-color .15s,color .15s}
 .addcol:hover{border-color:#222;color:var(--ink)}
 .addcol i{width:44px;height:44px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center}
-.sn{position:sticky;top:72px;z-index:4;background:#fff;border-bottom:1px solid var(--line2);margin:0 -40px;padding:0 40px;opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .2s,transform .2s;height:0;overflow:visible}
+.sn{position:sticky;top:64px;z-index:4;background:#fff;border-bottom:1px solid var(--line2);margin:0 -32px;padding:0 32px;opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .2s,transform .2s;height:0;overflow:visible}
 .sn.show{opacity:1;pointer-events:auto;transform:none}
 .sn .cg{background:#fff;padding:12px 0;border-bottom:1px solid var(--line2)}
 .sn .nm{display:flex;align-items:center;gap:10px;min-width:0}
@@ -229,13 +229,83 @@ main{padding:26px 0 140px}
 .sgrid button:hover,.sgrid a:hover{background:var(--bg);border-color:#222}
 .toast{position:fixed;left:24px;bottom:24px;z-index:90;background:#fff;color:var(--ink);border-radius:12px;padding:14px 18px;box-shadow:0 6px 24px rgba(0,0,0,.18);display:flex;gap:10px;align-items:center;font-weight:500;transform:translateY(20px);opacity:0;transition:.25s;pointer-events:none;max-width:calc(100vw - 48px)}
 .toast.show{transform:none;opacity:1}
+/* ---------- program page ---------- */
+.hd .wrap{max-width:1280px}
+.nav{display:flex;gap:6px;font-weight:600}
+.nav a,.nav button{height:42px;padding:0 14px;border-radius:999px;display:flex;align-items:center;gap:8px;text-decoration:none;font-size:15px}
+.nav a:hover,.nav button:hover{background:var(--bg)}
+.nav .n{background:var(--red);color:#fff;font-size:11.5px;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.pp{max-width:1280px;padding-top:24px;padding-bottom:80px}
+.pp h1{font-size:26px;font-weight:600;letter-spacing:-.01em}
+.pmeta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 22px;flex-wrap:wrap;font-size:14.5px}
+.pmeta>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pmeta .act{text-decoration:underline}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:8px;border-radius:12px;overflow:hidden;position:relative}
+.gal>div{background:var(--tint);display:grid;place-items:center}
+.gal>div:first-child{grid-row:1/3}
+.gal .ill{width:55%;height:auto}.gal>div:first-child .ill{width:46%}
+.gal .gbtn{position:absolute;right:20px;bottom:20px;height:34px;background:#fff;border:1px solid #222;border-radius:8px;padding:0 14px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.pcols{display:grid;grid-template-columns:1fr 370px;gap:80px;margin-top:40px}
+.pl h2{font-size:22px;font-weight:600}
+.pl hr{border:0;border-top:1px solid var(--line2);margin:30px 0}
+.feat{display:flex;gap:22px;align-items:flex-start;margin-bottom:22px}
+.feat b{display:block;font-weight:600}.feat span{color:var(--g)}
+.pl p{font-size:16px;line-height:1.6}
+.learn{display:grid;grid-template-columns:1fr 1fr;gap:16px 30px;margin-top:20px}
+.learn div{display:flex;gap:14px;align-items:center;font-size:16px}
+.bk{position:sticky;top:110px;border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:var(--sh)}
+.bk .big{font-size:22px;font-weight:600}
+.bkg{border:1px solid #B0B0B0;border-radius:8px;margin:20px 0 16px;display:grid;grid-template-columns:1fr 1fr}
+.bkg div{padding:10px 12px}.bkg div:nth-child(odd){border-right:1px solid #B0B0B0}.bkg div:nth-child(n+3){border-top:1px solid #B0B0B0}
+.bkg small{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.bk .btn{width:100%}.bk .btn+.btn{margin-top:10px}
+.bk p{text-align:center;color:var(--g);font-size:13.5px;margin-top:14px}
+.similar{margin-top:56px;padding-top:44px;border-top:1px solid var(--line2)}
+.similar h2{font-size:22px;font-weight:600;margin-bottom:6px}.similar>p{color:var(--g);margin-bottom:24px}
+.similar .grid{grid-template-columns:repeat(4,1fr)}
+.fpill{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);z-index:30;background:#222;color:#fff;height:50px;padding:0 22px;border-radius:999px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.fpill.show{transform:translate(-50%,0)}
+.fpill:hover{transform:translate(-50%,0) scale(1.04)}
+.fpill .stack .av{width:26px;height:26px;border-radius:7px;margin-left:-8px;border:1.5px solid #222}
+.fpill .stack .av:first-child{margin-left:0}
+/* ---------- popup ---------- */
+#ovC{z-index:55}
+.dlg.xl{width:min(1180px,100%);height:min(880px,100%);max-height:none}
+.view{display:none;height:100%;min-height:0;flex-direction:column}
+.view.on{display:flex}
+.page.view.on{display:block}
+.ptools{display:flex;gap:12px;padding:18px 24px 6px;flex:none}
+.spill{flex:1;height:52px;border:1px solid var(--line);border-radius:999px;display:flex;align-items:center;gap:12px;padding:0 20px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.04);transition:box-shadow .2s}
+.spill:focus-within{box-shadow:0 0 0 2px #222}
+.spill input{flex:1;border:0;outline:0;font-size:15px;min-width:0;background:transparent}
+#pick .fbtn{height:52px;border-radius:999px;padding:0 18px}
+#pick .cats{flex:none;height:76px;padding:0 24px;gap:30px;border-bottom:1px solid var(--line2)}
+.pscroll{flex:1;overflow-y:auto;padding:22px 24px 30px}
+.pscroll .resline h1{font-size:18px}
+.pscroll .grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:30px 20px}
+.pscroll .ph{aspect-ratio:4/3}
+.pfoot{flex:none;border-top:1px solid var(--line2);height:84px;padding:0 24px;display:flex;align-items:center;gap:16px;background:#fff}
+.pfoot .btn{margin-left:auto;min-width:150px}
+#cmp .ptop .x2{margin-left:6px}
 /* ---------- responsive ---------- */
 @media (max-width:1128px){.wrap{padding:0 40px}.seg input{width:150px}.hlink.tx{display:none}}
 @media (max-width:900px){.pill .seg.x2{display:none}}
+@media (max-width:1000px){.pcols{grid-template-columns:1fr;gap:30px}.bk{position:static}.similar .grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:744px){
+  .nav{display:none}.hd .wrap{height:64px;padding-top:0}.logo{display:block!important}.hr{display:flex!important}.hlink.tx{display:none}
+  .pp{padding-top:22px}.fpill{white-space:nowrap;bottom:20px}.pp h1{font-size:22px}
+  .gal{grid-template-columns:1fr;grid-template-rows:240px;margin:0 -24px;border-radius:0}.gal>div:not(:first-child){display:none}.gal>div:first-child{grid-row:auto}
+  .learn{grid-template-columns:1fr}.similar .grid{grid-template-columns:1fr}
+  .dlg.xl{height:96vh;height:96dvh}
+  .ptools{padding:14px 16px 4px}.spill{height:48px}#pick .fbtn{height:48px;width:48px;padding:0;justify-content:center}#pick .fbtn .ft{display:none}#pick .fbtn{display:flex}
+  #pick .cats{padding:0 16px;height:70px;gap:24px}
+  .pscroll{padding:16px}.pscroll .resline p{display:none}.pscroll .grid{grid-template-columns:1fr 1fr;gap:22px 12px}
+  .pscroll .card .gr:nth-of-type(4){display:none}
+  .pfoot{height:76px;padding:0 16px;gap:10px}.pfoot .btn{min-width:0;padding:0 18px}.pfoot .u{display:none}
+  .pbody{padding:20px 16px 40px}.sn{margin:0 -16px;padding:0 16px}
   .wrap{padding:0 24px}
   .hd .wrap{height:auto;padding-top:14px;padding-bottom:4px}
-  .logo,.hr,.pill{display:none}
+  .pill{display:none}
   .mpill{display:flex;align-items:center;gap:12px;width:100%;height:58px;border-radius:999px;box-shadow:0 3px 12px rgba(0,0,0,.12);border:1px solid var(--line2);padding:0 8px 0 18px;text-align:left}
   .mpill div{flex:1;min-width:0}.mpill b{display:block;font-size:14px}.mpill span{font-size:12.5px;color:var(--g);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mpill input{border:0;outline:0;font-size:14px;font-weight:600;width:100%;background:transparent}
@@ -261,8 +331,11 @@ main{padding:26px 0 140px}
   .colh .ph{aspect-ratio:1/1}
 }
 @media print{
-  body.printing>*:not(#cmp){display:none!important}
-  body.printing .page{position:static;display:block;overflow:visible}
+  body.printing>*:not(#ovC){display:none!important}
+  body.printing #ovC{position:static;display:block;background:none;padding:0}
+  body.printing .dlg.xl{height:auto;box-shadow:none;width:100%;display:block}
+  body.printing #pick{display:none!important}
+  body.printing .page{display:block;overflow:visible}
   body.printing .ptop,body.printing .sn,body.printing .rm,body.printing .addcol,body.printing .gate{display:none!important}
   body.printing .ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
@@ -271,36 +344,31 @@ main{padding:26px 0 140px}
 <body>
 
 <header class="hd"><div class="wrap">
-  <a class="logo" href="#" onclick="closeCmp();scrollTo(0,0);return false"><img src="img/yourdegree-logo.svg" alt="YourDegree"></a>
-  <div class="pill">
-    <label class="seg"><small>Program</small><input id="q" placeholder="Search programs or universities" autocomplete="off" oninput="S.q=this.value;S.shown=24;renderHome()"></label>
-    <button class="seg x2" id="segU" onclick="openFilters('u')"><small>University</small><span>Any university</span></button>
-    <button class="seg" id="segB" onclick="openFilters('fee')"><small>Budget</small><span>Any budget</span></button>
-    <button class="sbtn" aria-label="Search" onclick="$('#q').focus()"><span class="sic" data-ic="search:16:3"></span></button>
-  </div>
+  <a class="logo" href="#" onclick="closeModal();scrollTo(0,0);return false"><img src="img/yourdegree-logo.svg" alt="YourDegree"></a>
+  <nav class="nav"><a href="#" onclick="toast(ic('info',18)+'Demo: programs menu');return false">Programs</a><a href="#" onclick="toast(ic('info',18)+'Demo: universities menu');return false">Universities</a><button onclick="openModal()">Compare<span class="n" id="hcount" hidden></span></button></nav>
   <div class="hr">
-    <button class="hlink" onclick="S.sel.length>=2?openCmp():toast(ic('info',18)+'Pick at least 2 programs to compare')">Compare<span class="n" id="hcount" hidden></span></button>
     <a class="hlink tx" href="#" onclick="toast(ic('phone',18)+'Demo: calls a counsellor');return false">Talk to a counsellor</a>
-    <button class="menu" aria-label="Menu" onclick="toast(ic('info',18)+'Demo: account menu')"><span class="sic" data-ic="menu:16:2"></span><i><span class="sic" data-ic="user:18:2"></span></i></button>
+    <button class="menu" aria-label="Menu" onclick="openModal()"><span class="sic" data-ic="menu:16:2"></span><i><span class="sic" data-ic="user:18:2"></span></i></button>
   </div>
-  <div class="mpill"><span class="sic" data-ic="search:18:2.4"></span><div><input id="qm" placeholder="Search programs" oninput="S.q=this.value;$('#q').value=this.value;S.shown=24;renderHome()" autocomplete="off"><span id="msub">Any university · Any budget</span></div><button class="ib" aria-label="Filters" onclick="openFilters()"><span class="sic" data-ic="sliders:16:2"></span></button></div>
 </div></header>
 
-<div class="catbar"><div class="wrap">
-  <div class="cats" id="cats"></div>
-  <button class="fbtn" onclick="openFilters()"><span class="sic" data-ic="sliders:16:2"></span> Filters<span class="n" id="fcount" hidden></span></button>
-</div></div>
-
-<main><div class="wrap">
-  <div class="resline"><h1 id="rh"></h1><p>Tap a program to add it to your comparison. Up to 4.</p></div>
-  <div class="grid" id="grid"></div>
-  <div class="more" id="more"></div>
-</div></main>
+<main class="wrap pp" id="pp"></main>
 <footer class="ftr"><div class="wrap"><span>YourDegree compare prototype. Programs are from the live catalogue; most fees, ranks and outcomes are sample data.</span><button class="u" onclick="resetDemo()">Reset demo</button></div></footer>
+<button class="fpill" id="fpill" onclick="S.sel.length>=2?openModal('cmp'):openModal()"></button>
 
-<div class="cbar" id="cbar"><div class="wrap" id="cbarIn"></div></div>
-
-<section class="page" id="cmp" aria-label="Comparison"></section>
+<div class="ov" id="ovC" onclick="if(event.target===this)closeModal()"><div class="dlg xl" role="dialog" aria-modal="true" aria-label="Compare programs">
+  <section class="view" id="pick">
+    <div class="dh"><button class="ib" aria-label="Close" onclick="closeModal()"><span class="sic" data-ic="x:16:2.2"></span></button><h2>Compare programs</h2><span></span></div>
+    <div class="ptools">
+      <label class="spill"><span class="sic" data-ic="search:18:2.2"></span><input id="q" placeholder="Search programs or universities" autocomplete="off" oninput="S.q=this.value;S.shown=24;renderHome()"></label>
+      <button class="fbtn" onclick="openFilters()"><span class="sic" data-ic="sliders:16:2"></span><span class="ft">Filters</span><span class="n" id="fcount" hidden></span></button>
+    </div>
+    <div class="cats" id="cats"></div>
+    <div class="pscroll" id="pscroll"><div class="resline"><h1 id="rh"></h1><p>Select up to 4 programs</p></div><div class="grid" id="grid"></div><div class="more" id="more"></div></div>
+    <div class="pfoot" id="cbarIn"></div>
+  </section>
+  <section class="view page" id="cmp" aria-label="Comparison"></section>
+</div></div>
 <div class="ov" id="ovF" onclick="if(event.target===this)closeOv('ovF')"><div class="dlg" id="dlgF"></div></div>
 <div class="ov" id="ovA" onclick="if(event.target===this)closeOv('ovA')"><div class="dlg sm" id="dlgA"></div></div>
 <div class="ov" id="ovS" onclick="if(event.target===this)closeOv('ovS')"><div class="dlg sm" id="dlgS"></div></div>
@@ -499,16 +567,12 @@ function renderHome(){
   $("#rh").textContent=`${L.length} online ${cat&&cat!=="*"?cat+" ":""}program${L.length===1?"":"s"}`;
   $("#grid").innerHTML=L.length?L.slice(0,S.shown).map(card).join(""):`<div class="empty"><h3>No exact matches</h3><p>Try changing or removing some of your filters.</p><button class="btn btn-o" onclick="clearAll()">Clear all filters</button></div>`;
   $("#more").innerHTML=L.length>S.shown?`<p>Continue exploring programs</p><button class="btn btn-d" onclick="S.shown+=24;renderHome()">Show more</button>`:"";
-  const uTxt=S.f.u.length?(S.f.u.length===1?SHORT[S.f.u[0]]:S.f.u.length+" universities"):"Any university";
-  const bTxt=S.f.fee<MAXFEE?"Up to "+lakh(S.f.fee):"Any budget";
-  $("#segU span").textContent=uTxt;$("#segU").classList.toggle("on",!!S.f.u.length);
-  $("#segB span").textContent=bTxt;$("#segB").classList.toggle("on",S.f.fee<MAXFEE);
-  $("#msub").textContent=uTxt+" · "+bTxt;
   renderBar();
 }
 function renderBar(){const n=S.sel.length;
   $("#hcount").hidden=!n;$("#hcount").textContent=n;
-  $("#cbar").classList.toggle("show",n>0&&!$("#cmp").classList.contains("open"));
+  const fp=$("#fpill");fp.classList.toggle("show",n>0&&!$("#ovC").classList.contains("open"));
+  fp.innerHTML=`<span class="stack">${S.sel.map(id=>{const p=BY[id];return `<span class="av" style="--tint:${tint(p.u)}">${illus(p)}</span>`}).join("")}</span>${n<2?`${n} selected · Add one more`:`Compare ${n} programs`}`;
   $("#cbarIn").innerHTML=`<div class="stack">${[0,1,2,3].map(i=>{const p=BY[S.sel[i]];return p?`<span class="av" style="--tint:${tint(p.u)}" title="${p.name} · ${SHORT[p.u]}">${illus(p)}</span>`:`<span class="av e"></span>`}).join("")}</div>
    <div class="ct1"><b>${n} of 4 selected</b><span>${n<2?"Add one more to compare":S.sel.map(id=>AB(BY[id].u)).join(", ")}</span></div>
    <button class="u" style="margin-left:8px" onclick="S.sel=[];save();renderHome()">Clear</button>
@@ -518,8 +582,8 @@ function tog(id){const i=S.sel.indexOf(id);
   else{if(S.sel.length>=4){toast(ic("info",18)+"You can compare up to 4 programs");return}
     const p=BY[id],o=S.sel.map(x=>BY[x]).find(x=>x.lvl!==p.lvl);S.sel.push(id);
     if(o)toast(ic("info",18)+"You're mixing undergraduate and postgraduate programs")}
-  save();renderHome();if($("#cmp").classList.contains("open"))renderCmp(true)}
-function clearAll(){S.f={deg:[],fee:MAXFEE,dur:"",u:[],acc:[],own:[],nirf:false};S.q="";$("#q").value="";$("#qm").value="";S.shown=24;renderHome()}
+  save();renderHome();renderSim();if(S.view==="cmp")renderCmp(true)}
+function clearAll(){S.f={deg:[],fee:MAXFEE,dur:"",u:[],acc:[],own:[],nirf:false};S.q="";$("#q").value="";S.shown=24;renderHome()}
 
 /* ---------- filters dialog ---------- */
 function openFilters(sec){openOv("ovF");renderFilters();if(sec){const el=$("#fs-"+sec);if(el)el.scrollIntoView({block:"start"})}}
@@ -550,7 +614,7 @@ function liveFee(){const f=S.f.fee;$("#fmax").textContent=f<MAXFEE?inr(f):inr(MA
 
 /* ---------- overlays ---------- */
 function openOv(id){$("#"+id).classList.add("open");document.body.style.overflow="hidden"}
-function closeOv(id){$("#"+id).classList.remove("open");if(!document.querySelector(".ov.open")&&!$("#cmp").classList.contains("open"))document.body.style.overflow=""}
+function closeOv(id){$("#"+id).classList.remove("open");if(!document.querySelector(".ov.open"))document.body.style.overflow=""}
 
 /* ---------- compare ---------- */
 function bestIdx(v,dir){const n=v.map(x=>x==null||isNaN(x)?NaN:x);const ok=n.filter(x=>!isNaN(x));if(!ok.length)return[];
@@ -590,8 +654,13 @@ function buildSecs(ps){
 }
 const FREE_SECS=1; // Overview is free; the rest unlock after sign-up
 function rowHTML(r,c){return `<div class="cg row" style="--c:${c}"><div class="lab">${r.l}${r.tip?`<span class="tip" title="${r.tip}">${ic("info",14,2)}</span>`:""}</div>${r.vals.map((v,i)=>{const w=r.best.includes(i);return `<div class="val ${w?"win":""}"><span class="v">${v}</span>${w?`<div class="best">${ic("check",14,2.6)}${r.bl}</div>`:""}</div>`}).join("")}${c>r.vals.length?"<div></div>":""}</div>`}
-function openCmp(){if(S.sel.length<2)return;history.replaceState(null,"","#/compare/"+S.sel.join(","));$("#cmp").classList.add("open");document.body.style.overflow="hidden";renderBar();renderCmp();$("#cmp").scrollTop=0}
-function closeCmp(){$("#cmp").classList.remove("open");document.body.style.overflow="";if(location.hash)history.replaceState(null,"",location.pathname+location.search);renderHome()}
+S.view="pick";
+function setView(v){S.view=v;$("#pick").classList.toggle("on",v==="pick");$("#cmp").classList.toggle("on",v==="cmp")}
+function openModal(v){openOv("ovC");renderBar();if(v==="cmp"&&S.sel.length>=2)openCmp();else showPick()}
+function showPick(){setView("pick");if(location.hash)history.replaceState(null,"",location.pathname+location.search);renderHome();setTimeout(()=>{if(innerWidth>744)$("#q").focus({preventScroll:true})},50)}
+function closeModal(){closeOv("ovC");if(location.hash)history.replaceState(null,"",location.pathname+location.search);setView("pick");renderBar()}
+function openCmp(){if(S.sel.length<2)return;if(!$("#ovC").classList.contains("open"))openOv("ovC");history.replaceState(null,"","#/compare/"+S.sel.join(","));setView("cmp");renderCmp();$("#cmp").scrollTop=0;renderBar()}
+const closeCmp=showPick;
 function renderCmp(keep){
   const pg=$("#cmp"),sc=pg.scrollTop,ps=S.sel.map(id=>BY[id]);
   if(ps.length<2){closeCmp();return}
@@ -607,23 +676,23 @@ function renderCmp(keep){
      <div class="gl">${[["rupee","Fees, fee per year and EMI"],["award","NAAC grade and NIRF rank"],["trend","Recruiters and outcomes"],["shield","Eligibility and entrance tests"]].map(([i,t])=>`<div>${ic(i,22,1.6)}<span>${t}</span></div>`).join("")}</div>
      <button class="btn btn-p" onclick="openAuth()">Continue with phone number</button><small>Free. No spam. Takes under a minute.</small></div></div>`;
   pg.innerHTML=`<div class="ptop"><div class="wrap">
-     <button class="ib" style="width:40px;height:40px" aria-label="Back" onclick="closeCmp()">${ic("back",18,2.2)}</button><h2>Compare programs</h2>
+     <button class="ib" style="width:40px;height:40px" aria-label="Back to selection" onclick="showPick()">${ic("back",18,2.2)}</button><h2>Compare programs</h2>
      <div class="acts"><label class="difft" onclick="S.diff=!S.diff;renderCmp(true)"><span class="tg ${S.diff?"on":""}"></span>Only differences</label>
-       <button class="act" onclick="openShare()">${ic("share",16,2)}<span>Share</span></button><button class="act" onclick="doPrint()">${ic("dl",16,2)}<span>Save PDF</span></button></div></div></div>
+       <button class="act" onclick="openShare()">${ic("share",16,2)}<span>Share</span></button><button class="act" onclick="doPrint()">${ic("dl",16,2)}<span>Save PDF</span></button><button class="ib x2" style="width:40px;height:40px" aria-label="Close" onclick="closeModal()">${ic("x",16,2.2)}</button></div></div></div>
    <div class="pbody">
      <div class="sn" id="sn"><div class="cg" style="--c:${c}"><div class="hl"></div>${ps.map(p=>`<div class="nm"><span class="av" style="--tint:${tint(p.u)}">${illus(p)}</span><div><b>${SHORT[p.u]}</b><span>${inr(p.fee)}</span></div></div>`).join("")}${n<4?"<div></div>":""}</div></div>
      <div class="ptitle"><h1>${degs.length===1?degs[0]+" programs":"Your programs"}, side by side</h1><p>${n} programs from ${new Set(ps.map(p=>p.u)).size} universities</p></div>
      <div class="cmpx">
      <div class="cg" id="hdr" style="--c:${c}"><div class="hl"></div>${ps.map(p=>`<div class="colh"><div class="ph" style="--tint:${tint(p.u)}">${illus(p)}<button class="rm" aria-label="Remove ${p.name}" onclick="tog('${p.id}')">${ic("x",14,2.4)}</button></div>
         <b>${SHORT[p.u]}</b><span class="gr">${p.name}</span><span style="margin-top:4px"><b style="font-size:15.5px">${inr(p.fee)}</b> total</span></div>`).join("")}
-       ${n<4?`<div class="colh"><button class="addcol" onclick="closeCmp();toast(ic('plus',18)+'Pick another program to add')"><i>${ic("plus",20,1.8)}</i>Add a program</button></div>`:""}</div>
+       ${n<4?`<div class="colh"><button class="addcol" onclick="showPick()"><i>${ic("plus",20,1.8)}</i>Add a program</button></div>`:""}</div>
      ${S.diff&&hidden?"":""}${free}${S.diff&&hidden?`<p class="diffnote">${hidden} row${hidden>1?"s":""} with the same value for every program ${hidden>1?"are":"is"} hidden.</p>`:""}
      ${lockedPrev}
      </div>
      ${S.auth?`<p class="sample">Programs, durations, universities and approvals are from yourdegree.com. Fees (except verified ones), NAAC scores, ratings, recruiters and EMI are sample data for this prototype.</p>`:""}
    </div>`;
   if(keep)pg.scrollTop=sc;
-  pg.onscroll=()=>{const h=$("#hdr");if(h)$("#sn").classList.toggle("show",h.getBoundingClientRect().bottom<80)};
+  pg.onscroll=()=>{const h=$("#hdr");if(h)$("#sn").classList.toggle("show",h.getBoundingClientRect().bottom<pg.getBoundingClientRect().top+70)};
 }
 function doPrint(){document.body.classList.add("printing");setTimeout(()=>{window.print();document.body.classList.remove("printing")},50)}
 
@@ -677,12 +746,36 @@ function copyLink(){const u=shareURL(),done=()=>toast(ic("check",18,2.4)+"Link c
 
 /* ---------- misc ---------- */
 let tT;function toast(m){const t=$("#toast");t.innerHTML=m;t.classList.add("show");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("show"),2600)}
-function resetDemo(){localStorage.removeItem("ydc4_sel");localStorage.removeItem("ydc4_auth");S.sel=[];S.auth=false;clearAll();closeCmp();toast(ic("check",18,2.4)+"Demo reset")}
+function resetDemo(){localStorage.removeItem("ydc4_sel");localStorage.removeItem("ydc4_auth");S.sel=[];S.auth=false;clearAll();closeModal();renderSim();toast(ic("check",18,2.4)+"Demo reset")}
 function route(){const m=location.hash.match(/^#\/compare\/(.+)$/);if(m){const ids=m[1].split(",").filter(id=>BY[id]).slice(0,4);if(ids.length>=2){S.sel=ids;save();openCmp()}}}
 addEventListener("hashchange",route);
-addEventListener("keydown",e=>{if(e.key!=="Escape")return;const o=[...document.querySelectorAll(".ov.open")].pop();if(o)closeOv(o.id);else if($("#cmp").classList.contains("open"))closeCmp()});
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;const o=[...document.querySelectorAll(".ov.open")].pop();if(!o)return;if(o.id==="ovC")closeModal();else closeOv(o.id)});
+/* ---------- program page behind the popup ---------- */
+const HP=BY["dyp-3"];
+function renderPage(){const p=HP,u=U[p.u],s=sam(p.u),el=elig(p);
+  $("#pp").innerHTML=`<h1>Online ${p.name}</h1>
+  <div class="pmeta"><div>${starF(14)}<b>${s.rating}</b> · <u>${s.reviews} reviews</u> · <span>${u.n}, ${u.city}</span></div>
+    <div><button class="act" onclick="toast(ic('share',18)+'Demo: share this program')">${ic("share",16,2)}Share</button><button class="act" onclick="compareThis()">${ic("plus",16,2)}Compare</button></div></div>
+  <div class="gal">${[p,{...p,deg:"MCA"},{...p,deg:"BBA"},{...p,deg:"BCA"},{...p,deg:"MA"}].map((q,i)=>`<div style="--tint:hsl(${u.h} ${i?45:55}% ${i?96:94}%)">${illus(q)}</div>`).join("")}
+    <button class="gbtn" onclick="toast(ic('info',18)+'Demo: shows campus photos')">${ic("all",14,2)}Show all photos</button></div>
+  <div class="pcols"><div class="pl">
+    <h2>${p.yrs}-year online ${p.deg} from ${u.n}</h2><p class="gr" style="font-size:16px">Postgraduate · 4 semesters · Live and recorded classes</p><hr>
+    ${[["shield","NAAC "+u.naac+" accredited","Among the highest grades a university can hold in India."],["award","NIRF rank #"+u.nirf,"Ranked in the national university rankings."],["cap","UGC-DEB entitled","The degree is valid for jobs and further study."]].map(([i,b,s])=>`<div class="feat">${ic(i,26,1.5)}<div><b>${b}</b><span>${s}</span></div></div>`).join("")}<hr>
+    <p>Build the finance skills employers look for: corporate finance, investment analysis and financial modelling. Classes are taught by university faculty and you study fully online, at your own pace, with exams you can take from home.</p><hr>
+    <h2>What you'll learn</h2><div class="learn">${[["rupee","Corporate finance"],["trend","Investment analysis"],["growth","Financial modelling"],["brief","Banking and markets"],["doc","Accounting for managers"],["chat","Business communication"]].map(([i,t])=>`<div>${ic(i,24,1.5)}${t}</div>`).join("")}</div><hr>
+    <h2>Eligibility</h2><p class="gr" style="margin-top:8px">${el.full}</p>
+  </div>
+  <aside><div class="bk"><div><span class="big">${inr(p.fee)}</span> total</div><div class="gr">or from ${inr(Math.round(p.fee/24/100)*100)}/month</div>
+    <div class="bkg"><div><small>Duration</small>${p.yrs} years</div><div><small>Mode</small>Online</div><div><small>Next intake</small>Jan 2027</div><div><small>Entrance test</small>${el.test}</div></div>
+    <button class="btn btn-p" onclick="toast(ic('info',18)+'Demo: opens the application')">Apply now</button>
+    <button class="btn btn-o" onclick="compareThis()">Compare with other programs</button>
+    <p>Free counselling. No charge to apply.</p></div></aside></div>
+  <section class="similar"><h2>Compare with similar programs</h2><p>Tap a program to add it to your comparison</p><div class="grid" id="sim"></div></section>`;
+  renderSim()}
+function renderSim(){const g=$("#sim");if(!g)return;g.innerHTML=["cu-19","jgu-0","kare-3","jiit-0"].filter(id=>BY[id]).map(id=>card(BY[id])).join("")}
+function compareThis(){if(!S.sel.includes(HP.id)&&S.sel.length<4){S.sel.unshift(HP.id);save()}openModal();renderSim()}
 document.querySelectorAll('.sic').forEach(s=>{const[n,z,w]=s.dataset.ic.split(':');s.outerHTML=ic(n,+z,+w)});
-renderHome();route();
+renderPage();renderHome();setView("pick");route();
 </script>
 </body>
 </html>
