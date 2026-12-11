@@ -384,8 +384,9 @@ a.lnk{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decora
   .mbk>div{flex:1;min-width:0;font-size:13px;color:var(--g)}.mbk b{font-size:16px;color:var(--ink);font-weight:600}.mbk span{display:block;font-size:12.5px}
   .mbk .btn{height:46px;padding:0 16px;min-width:0;width:auto;font-size:14.5px}
   .bk .btn,.bk .lnk{display:none}.bk{box-shadow:none;border:0;padding:0}
-  .pp{padding-bottom:40px}.ftr{padding-bottom:84px}
-  .fpill{bottom:86px}.fpill:not(.show){transform:translate(-50%,240px)}.toast{left:16px;right:16px;bottom:90px}
+  .pp{padding-bottom:8px}.similar{padding-bottom:24px}.ftr{padding-top:20px;padding-bottom:88px}
+  .more{margin-top:28px;gap:10px}.more p{font-size:15px}.pscroll{padding-bottom:20px}
+  .fpill{display:none!important}.toast{left:16px;right:16px;bottom:90px}
   .similar .grid{grid-template-columns:1fr 1fr;gap:22px 12px}
   .similar .card .gr:nth-of-type(4){display:none}.similar .pn{font-size:15px}
   .fgb .ck{padding:10px 0;font-size:15.5px}.fgb .ck.sub{padding:8px 0;font-size:14.5px}.dexp{width:40px;height:40px}
@@ -409,7 +410,7 @@ a.lnk{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decora
   .cmpx .sec,.cmpx .diffnote{min-width:calc(var(--c) * var(--cw) + (var(--c) - 1) * 14px)}
   .tiles{grid-template-columns:repeat(2,1fr)}.gal.g2{grid-template-columns:1fr;grid-template-rows:240px}.gal.g2 .cert{display:none}.tile{height:96px}.segc button{font-size:14px;height:48px}
   .ptop .wrap{padding:0 16px;height:64px}.ptop h2{display:none}.act span{display:none}.act{text-decoration:none}
-  .pbody{padding:24px 16px 120px}.ptitle h1{font-size:24px}
+  .pbody{padding:24px 16px calc(24px + env(safe-area-inset-bottom))}.sample{margin-top:24px}.ptitle h1{font-size:24px}
   .cmpx{overflow-x:auto;margin:0 -16px;padding:0 16px}
   .pbody{--cw:calc((100vw - 44px) / 2)}
   .cg{grid-template-columns:repeat(var(--c),var(--cw));column-gap:14px;width:calc(var(--c) * var(--cw) + (var(--c) - 1) * 14px)}
@@ -591,7 +592,7 @@ function renderHome(){
   $("#more").innerHTML=L.length>S.shown?`<p>Continue exploring programs</p><button class="btn btn-d" onclick="S.shown+=24;renderHome()">Show more</button>`:"";
   renderBar();
 }
-function renderBar(){const n=S.sel.length;
+function renderBar(){const n=S.sel.length;const mb=$("#mbkc");if(mb)mb.textContent=n?`Compare (${n})`:"Compare";
   $("#hcount").hidden=!n;$("#hcount").textContent=n;
   const fp=$("#fpill");fp.classList.toggle("show",n>0&&!$("#ovC").classList.contains("open"));
   fp.innerHTML=`<span class="stack">${S.sel.map(id=>{const p=BY[id];return av(p.u)}).join("")}</span>${n<2?`${n} selected · Add one more`:`Compare ${n} programs`}`;
@@ -751,7 +752,7 @@ function renderPage(){const p=HP,u=U[p.u];
     <button class="btn btn-p" onclick="toast(ic('info',18)+'Demo: opens the application')">Apply now</button>
     <button class="btn btn-o" onclick="compareThis()">Compare with other programs</button>
     ${p.br?`<a class="lnk" style="justify-content:center;margin-top:4px" href="${p.br}" target="_blank" rel="noopener">${ic("dl",15,2)}Download brochure</a>`:""}</div></aside></div>
-  <div class="mbk"><div><b>${inr(p.fee)}</b> total<span>${yrsL(p.yrs)} · ${p.mode}</span></div><button class="btn btn-o" onclick="compareThis()">Compare</button><button class="btn btn-p" onclick="toast(ic('info',18)+'Demo: opens the application')">Apply</button></div>
+  <div class="mbk"><div><b>${inr(p.fee)}</b> total<span>${yrsL(p.yrs)} · ${p.mode}</span></div><button class="btn btn-o" id="mbkc" onclick="compareThis()">Compare</button><button class="btn btn-p" onclick="toast(ic('info',18)+'Demo: opens the application')">Apply</button></div>
   <section class="similar"><h2>Compare with similar programs</h2><p>Tap a program to add it to your comparison</p><div class="grid" id="sim"></div></section>`;
   renderSim()}
 const SIM=(()=>{const seen=new Set([HP.u]);return P.filter(p=>p.spec===HP.spec&&p.deg===HP.deg&&!seen.has(p.u)&&seen.add(p.u)).slice(0,4).map(p=>p.id)})();
