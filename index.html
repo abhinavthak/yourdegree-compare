@@ -399,16 +399,17 @@ a.lnk{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decora
   .colh .cf{font-size:13.5px;margin-top:auto!important;padding-top:4px}.colh .cf b{font-size:14.5px!important}
   .colh{padding-bottom:20px}
   .maddc{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:13.5px}
-  .cmpx{scroll-snap-type:x proximity}.colh,.cg>.val{scroll-snap-align:start}
+  .cmpx{scroll-snap-type:x mandatory;overscroll-behavior-x:contain}.cmpx .colh{scroll-snap-align:start;scroll-snap-stop:always}
   .accs i{white-space:normal}
   .cmpx .row>.lab{position:sticky;left:0;justify-self:start;width:max-content;max-width:calc(100vw - 32px)}
   .cmpx .sec h3{position:sticky;left:0;display:inline-block}
-  .cmpx .sec,.cmpx .diffnote{min-width:calc(var(--c) * 154px - 14px)}
+  .cmpx .sec,.cmpx .diffnote{min-width:calc(var(--c) * var(--cw) + (var(--c) - 1) * 14px)}
   .tiles{grid-template-columns:repeat(2,1fr)}.gal.g2{grid-template-columns:1fr;grid-template-rows:240px}.gal.g2 .cert{display:none}.tile{height:96px}.segc button{font-size:14px;height:48px}
   .ptop .wrap{padding:0 16px;height:64px}.ptop h2{display:none}.act span{display:none}.act{text-decoration:none}
   .pbody{padding:24px 16px 120px}.ptitle h1{font-size:24px}
   .cmpx{overflow-x:auto;margin:0 -16px;padding:0 16px}
-  .cg{grid-template-columns:repeat(var(--c),minmax(140px,1fr));column-gap:14px;min-width:calc(var(--c) * 154px)}
+  .pbody{--cw:calc((100vw - 44px) / 2)}
+  .cg{grid-template-columns:repeat(var(--c),var(--cw));column-gap:14px;width:calc(var(--c) * var(--cw) + (var(--c) - 1) * 14px)}
   .cg>.lab,.cg>.hl{grid-column:1/-1}
   .cg>.hl{display:none}
   .row .lab{color:var(--g);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
@@ -696,7 +697,7 @@ function renderCmp(keep){
        <button class="act" onclick="openShare()">${ic("share",16,2)}<span>Share</span></button><button class="act" onclick="doPrint()">${ic("dl",16,2)}<span>Save PDF</span></button><button class="ib x2" style="width:40px;height:40px" aria-label="Close" onclick="closeModal()">${ic("x",16,2.2)}</button></div></div></div>
    <div class="pbody">
      <div class="sn" id="sn"><div class="cg" style="--c:${c}"><div class="hl"></div>${ps.map(p=>`<div class="nm">${av(p.u)}<div><b>${SHORT[p.u]}</b><span>${inr(p.fee)}</span></div></div>`).join("")}${addc?"<div></div>":""}</div></div>
-     ${mob?`<div class="mtools">${n<4?`<button class="maddc" onclick="showPick()">${ic("plus",15,2.2)}Add program</button>`:"<span></span>"}<label class="difft" onclick="S.diff=!S.diff;renderCmp(true)"><span class="tg ${S.diff?"on":""}"></span>Only differences</label></div>${n>2?`<p class="swipe">Swipe to see all ${n} programs${ic("next",14,2)}</p>`:""}`:""}
+     ${mob?`<div class="mtools">${n<4?`<button class="maddc" onclick="showPick()">${ic("plus",15,2.2)}Add program</button>`:"<span></span>"}<label class="difft" onclick="S.diff=!S.diff;renderCmp(true)"><span class="tg ${S.diff?"on":""}"></span>Only differences</label></div>${n>2?`<p class="swipe"><span id="swp">Showing 1–2 of ${n}</span> · swipe for more${ic("next",14,2)}</p>`:""}`:""}
      <div class="cmpx" style="--c:${c}">
      <div class="cg" id="hdr" style="--c:${c}"><div class="hl"></div>${ps.map(p=>`<div class="colh"><div class="ph">${pimg(p.u)}${ulogo(p.u)}<button class="rm" aria-label="Remove ${p.name}" onclick="tog('${p.id}')">${ic("x",14,2.4)}</button></div>
         <b class="cn">${p.name}</b><span class="gr cu">${SHORT[p.u]}</span><span class="cf" style="margin-top:4px"><b style="font-size:15.5px">${inr(p.fee)}</b> total</span></div>`).join("")}
@@ -706,7 +707,7 @@ function renderCmp(keep){
      <p class="sample">All programs, fees and comparison values are from the live yourdegree.com compare catalogue (fetched December 2026). Photos and logos are from yourdegree.com.</p>
    </div>`;
   if(keep)pg.scrollTop=sc;
-  const cx=pg.querySelector(".cmpx"),snc=$("#sn .cg");if(cx&&snc)cx.onscroll=()=>{snc.style.transform=`translateX(${-cx.scrollLeft}px)`};
+  const cx=pg.querySelector(".cmpx"),snc=$("#sn .cg");if(cx&&snc)cx.onscroll=()=>{snc.style.transform=`translateX(${-cx.scrollLeft}px)`;const sw=$("#swp"),h=cx.querySelector(".colh");if(sw&&h){const i=Math.min(n-2,Math.round(cx.scrollLeft/(h.offsetWidth+14)));sw.textContent=`Showing ${i+1}–${i+2} of ${n}`}};
   pg.onscroll=()=>{const h=$("#hdr");if(h)$("#sn").classList.toggle("show",h.getBoundingClientRect().bottom<pg.getBoundingClientRect().top+70)};
 }
 function doPrint(){document.body.classList.add("printing");setTimeout(()=>{window.print();document.body.classList.remove("printing")},50)}
