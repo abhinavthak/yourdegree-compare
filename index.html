@@ -358,7 +358,7 @@ a.lnk{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decora
   #pick .cats{padding:0 16px;height:70px;gap:24px}
   .pscroll{padding:16px}.pscroll .resline p{display:none}.pscroll .grid{grid-template-columns:1fr 1fr;gap:22px 12px}
   .pscroll .card .gr:nth-of-type(4){display:none}
-  .pfoot{height:76px;padding:0 16px;gap:10px}.pfoot .btn{min-width:0;padding:0 18px}.pfoot .u{display:none}
+  .pfoot{height:76px;padding:0 16px;gap:10px}.pfoot .btn{min-width:0;padding:0 18px}.pfoot .u{margin-left:0!important;font-size:14px;flex:none}.pfoot .stack .av{width:32px;height:32px;margin-left:-12px}.pfoot .stack .av:first-child{margin-left:0}.pfoot .ct1{min-width:0}.pfoot .ct1 b{white-space:nowrap;font-size:14px}
   .pbody{padding:20px 16px 40px}.sn{margin:0 -16px;padding:0 16px}
   .wrap{padding:0 24px}
   .hd .wrap{height:auto;padding-top:14px;padding-bottom:4px}
@@ -386,8 +386,19 @@ a.lnk{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decora
   .similar .grid{grid-template-columns:1fr 1fr;gap:22px 12px}
   .similar .card .gr:nth-of-type(4){display:none}.similar .pn{font-size:15px}
   .fgb .ck{padding:10px 0;font-size:15.5px}.fgb .ck.sub{padding:8px 0;font-size:14.5px}.dexp{width:40px;height:40px}
-  .swipe{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--g);margin:-8px 0 12px}
-  .maddc{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;border:1px dashed var(--line);border-radius:12px;font-weight:600;font-size:14.5px;margin-bottom:16px}
+  .swipe{display:flex;align-items:center;gap:4px;font-size:12.5px;color:var(--g);margin:0 0 12px}
+  .mtools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+  .mtools .difft{margin:0;font-size:13.5px;gap:8px}
+  .ptop .difft{display:none}
+  .ptop h2{display:block!important;font-size:17px;flex:1;text-align:center;margin-right:-4px}
+  .ptop .acts{margin-left:0}
+  .cmpx{scroll-padding-inline:16px}
+  .cmpx>.cg::after{content:"";width:2px}
+  .colh .cn{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .colh .cu{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .colh .cf{font-size:13.5px;margin-top:auto!important;padding-top:4px}.colh .cf b{font-size:14.5px!important}
+  .colh{padding-bottom:20px}
+  .maddc{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:13.5px}
   .cmpx{scroll-snap-type:x proximity}.colh,.cg>.val{scroll-snap-align:start}
   .accs i{white-space:normal}
   .cmpx .row>.lab{position:sticky;left:0;justify-self:start;width:max-content;max-width:calc(100vw - 32px)}
@@ -685,10 +696,10 @@ function renderCmp(keep){
        <button class="act" onclick="openShare()">${ic("share",16,2)}<span>Share</span></button><button class="act" onclick="doPrint()">${ic("dl",16,2)}<span>Save PDF</span></button><button class="ib x2" style="width:40px;height:40px" aria-label="Close" onclick="closeModal()">${ic("x",16,2.2)}</button></div></div></div>
    <div class="pbody">
      <div class="sn" id="sn"><div class="cg" style="--c:${c}"><div class="hl"></div>${ps.map(p=>`<div class="nm">${av(p.u)}<div><b>${SHORT[p.u]}</b><span>${inr(p.fee)}</span></div></div>`).join("")}${addc?"<div></div>":""}</div></div>
-     ${mob&&n>2?`<p class="swipe">${ic("back",14,2)}Swipe to see all ${n} programs${ic("next",14,2)}</p>`:""}${mob&&n<4?`<button class="maddc" onclick="showPick()">${ic("plus",16,2)}Add a program</button>`:""}
+     ${mob?`<div class="mtools">${n<4?`<button class="maddc" onclick="showPick()">${ic("plus",15,2.2)}Add program</button>`:"<span></span>"}<label class="difft" onclick="S.diff=!S.diff;renderCmp(true)"><span class="tg ${S.diff?"on":""}"></span>Only differences</label></div>${n>2?`<p class="swipe">Swipe to see all ${n} programs${ic("next",14,2)}</p>`:""}`:""}
      <div class="cmpx" style="--c:${c}">
      <div class="cg" id="hdr" style="--c:${c}"><div class="hl"></div>${ps.map(p=>`<div class="colh"><div class="ph">${pimg(p.u)}${ulogo(p.u)}<button class="rm" aria-label="Remove ${p.name}" onclick="tog('${p.id}')">${ic("x",14,2.4)}</button></div>
-        <b>${p.name}</b><span class="gr">${SHORT[p.u]}</span><span style="margin-top:4px"><b style="font-size:15.5px">${inr(p.fee)}</b> total</span></div>`).join("")}
+        <b class="cn">${p.name}</b><span class="gr cu">${SHORT[p.u]}</span><span class="cf" style="margin-top:4px"><b style="font-size:15.5px">${inr(p.fee)}</b> total</span></div>`).join("")}
        ${addc?`<div class="colh"><button class="addcol" onclick="showPick()"><i>${ic("plus",20,1.8)}</i>Add a program</button></div>`:""}</div>
      ${S.diff&&hidden?"":""}${free}${S.diff&&hidden?`<p class="diffnote">${hidden} row${hidden>1?"s":""} with the same value for every program ${hidden>1?"are":"is"} hidden.</p>`:""}
      </div>
